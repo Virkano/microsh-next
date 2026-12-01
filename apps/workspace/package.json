@@ -1,0 +1,24 @@
+{
+  "name": "@microsh/workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@microsh/contracts": "workspace:^",
+    "@microsh/micro-runtime": "workspace:^",
+    "vue": "3.5.46",
+    "vue-router": "4.6.5"
+  },
+  "devDependencies": {
+    "@qiankunjs/bundler-plugin": "0.0.1-rc.2",
+    "@vitejs/plugin-vue": "6.0.11",
+    "vite": "8.4.0",
+    "vue-tsc": "3.3.14"
+  }
+}

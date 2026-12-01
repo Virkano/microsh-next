@@ -1,0 +1,21 @@
+{
+  "name": "microsh-platform",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build:packages": "pnpm --filter @microsh/contracts build && pnpm --filter @microsh/micro-runtime build",
+    "dev": "pnpm build:packages && pnpm --parallel --filter @microsh/shell --filter @microsh/workspace dev",
+    "dev:shell": "pnpm build:packages && pnpm --filter @microsh/shell dev",
+    "dev:workspace": "pnpm build:packages && pnpm --filter @microsh/workspace dev",
+    "typecheck": "pnpm build:packages && pnpm --filter @microsh/shell typecheck && pnpm --filter @microsh/workspace typecheck",
+    "build": "pnpm build:packages && pnpm --filter @microsh/workspace build && pnpm --filter @microsh/shell build"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "apps": [
+    {
+      "name": "workspace",
+      "title": "工作台",
+      "routeBase": "/workspace",
+      "entry": "http://localhost:3001/"
+    }
+  ]
+}

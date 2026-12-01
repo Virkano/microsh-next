@@ -1,0 +1,10 @@
+{
+  "apps": [
+    {
+      "name": "workspace",
+      "title": "工作台",
+      "routeBase": "/workspace",
+      "entry": "/micro/workspace/v0.1.0/"
+    }
+  ]
+}
