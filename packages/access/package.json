@@ -1,0 +1,10 @@
+{
+  "name": "@microsh/access",
+  "version": "0.1.0",
+  "type": "module",
+  "files": ["dist"],
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": { "build": "tsc -p tsconfig.build.json", "test": "pnpm build && node --test tests/*.test.mjs" },
+  "dependencies": { "@microsh/contracts": "workspace:^" },
+  "sideEffects": false
+}

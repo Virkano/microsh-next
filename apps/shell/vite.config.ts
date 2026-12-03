@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
       port: 3000,
       strictPort: true,
       proxy: env.DEV_API_TARGET
-        ? { '/api': { target: env.DEV_API_TARGET, changeOrigin: true } }
+        ? { '/api': { target: env.DEV_API_TARGET, changeOrigin: true, rewrite: path => path.replace(/^\/api/, '') } }
         : undefined
     },
     preview: { port: 4000, strictPort: true }

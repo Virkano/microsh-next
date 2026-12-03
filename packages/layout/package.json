@@ -1,0 +1,35 @@
+{
+  "name": "@microsh/layout",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/art.css"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build"
+  },
+  "dependencies": {
+    "@microsh/config": "workspace:^",
+    "@microsh/contracts": "workspace:^",
+    "@microsh/ui": "workspace:^"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "sass": "1.81.0",
+    "vite": "8.4.0",
+    "vue-tsc": "3.3.14"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

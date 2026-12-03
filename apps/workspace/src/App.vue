@@ -2,32 +2,26 @@
 import { inject, type InjectionKey } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import { hostBridgeKey, type HostBridge } from '@microsh/contracts'
+import { ArtConfigProvider, ElTag } from '@microsh/ui'
 
 const bridge = inject(hostBridgeKey as InjectionKey<HostBridge>)
 if (!bridge) throw new Error('HostBridge 未提供')
 const session = bridge.getSession()
+const canSeeDetail = bridge.canVisit(`${bridge.routeBase}/detail/42`)
 </script>
 
 <template>
-  <div class="workspace-app">
-    <div class="workspace-heading">
-      <div>
-        <p class="workspace-eyebrow">CONNECTED APPLICATION / 001</p>
-        <h1>工作台<span class="workspace-accent">.</span></h1>
-        <p class="workspace-subtitle">一个独立构建的 Vue 3 应用，{{ session ? '正在主应用中运行。' : '当前正在独立运行。' }}</p>
-      </div>
-      <div class="workspace-identity">
-        <span class="workspace-identity-label">CURRENT SESSION</span>
-        <strong>{{ session?.displayName || '独立运行' }}</strong>
-        <small>{{ session?.userId || 'standalone mode' }}</small>
-      </div>
-    </div>
-
+  <ArtConfigProvider>
+  <div class="workspace-app microsh-page">
+    <header class="microsh-page-heading">
+      <div><span class="microsh-eyebrow">MICROSH / WORKSPACE</span><h1>工作台</h1><p>当前角色的菜单、路由与操作权限</p></div>
+      <ElTag type="primary" effect="plain">{{ session?.roles.join(' / ') || 'local' }}</ElTag>
+    </header>
     <nav class="workspace-tabs" aria-label="工作台导航">
-      <RouterLink to="/">概览</RouterLink>
-      <RouterLink to="/detail/42">深层链接示例</RouterLink>
+      <RouterLink to="/overview">概览</RouterLink>
+      <RouterLink v-if="canSeeDetail" to="/detail/42">详情示例</RouterLink>
     </nav>
-
     <RouterView />
   </div>
+  </ArtConfigProvider>
 </template>

@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build:packages": "pnpm --filter @microsh/contracts build && pnpm --filter @microsh/micro-runtime build",
+    "build:packages": "pnpm --filter @microsh/config build && pnpm --filter @microsh/contracts build && pnpm --filter @microsh/access build && pnpm --filter @microsh/micro-runtime build && pnpm --filter @microsh/ui build && pnpm --filter @microsh/layout build",
     "dev": "pnpm build:packages && pnpm --parallel --filter @microsh/shell --filter @microsh/workspace dev",
     "dev:shell": "pnpm build:packages && pnpm --filter @microsh/shell dev",
     "dev:workspace": "pnpm build:packages && pnpm --filter @microsh/workspace dev",

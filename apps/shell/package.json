@@ -10,7 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@microsh/access": "workspace:^",
+    "@microsh/config": "workspace:^",
     "@microsh/contracts": "workspace:^",
+    "@microsh/layout": "workspace:^",
+    "@microsh/ui": "workspace:^",
     "@qiankunjs/vue": "0.0.1-rc.3",
     "qiankun": "3.0.0-rc.22",
     "vue": "3.5.46",

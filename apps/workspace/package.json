@@ -10,8 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@microsh/access": "workspace:^",
+    "@microsh/config": "workspace:^",
     "@microsh/contracts": "workspace:^",
     "@microsh/micro-runtime": "workspace:^",
+    "@microsh/ui": "workspace:^",
     "vue": "3.5.46",
     "vue-router": "4.6.5"
   },
