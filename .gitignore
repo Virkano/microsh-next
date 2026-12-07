@@ -1,7 +1,12 @@
 node_modules/
 dist/
-.env.local
-.env.*.local
+.env
+.env.*
+!.env.example
+!.env.*.example
 .DS_Store
 *.tsbuildinfo
 .playwright-cli/
+# file-viewer Vite 插件在开发时复制的运行时资源；构建阶段会重新生成。
+apps/workspace/public/vendor/
+apps/workspace/public/flyfish-viewer-assets.json

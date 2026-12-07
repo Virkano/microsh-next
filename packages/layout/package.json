@@ -13,11 +13,10 @@
     "./style.css": "./dist/art.css"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build"
+    "build": "vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build"
   },
   "dependencies": {
-    "@microsh/config": "workspace:^",
-    "@microsh/contracts": "workspace:^",
+    "@microsh/core": "workspace:^",
     "@microsh/ui": "workspace:^"
   },
   "peerDependencies": {

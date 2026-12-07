@@ -1,6 +1,8 @@
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import UnoCSS from 'unocss/vite'
 import { qiankun } from '@qiankunjs/bundler-plugin/vite'
+import { fileViewerRenderers } from '@file-viewer/vite-plugin'
 import { fileURLToPath } from 'node:url'
 
 function preserveMicroEntry(): Plugin {
@@ -32,9 +34,27 @@ function preserveMicroEntry(): Plugin {
   }
 }
 
-export default defineConfig(({ mode }) => ({
-  base: mode === 'production' ? process.env.APP_BASE || '/micro/workspace/v0.1.0/' : '/',
-  plugins: [vue(), qiankun(), preserveMicroEntry()],
+function validSiteBase(value: string): boolean {
+  return /^\/[a-zA-Z0-9/_.-]+\/$/.test(value)
+    && !value.startsWith('//') && !value.includes('/../') && !value.includes('/./')
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  const appBase = env.APP_BASE || '/micro/workspace/v0.1.0/'
+  if (!validSiteBase(appBase)) throw new Error('APP_BASE 必须是以 / 开始和结束的站内路径')
+  const routeBase = env.VITE_STANDALONE_ROUTE_BASE || '/workspace/'
+  if (!validSiteBase(routeBase)) throw new Error('VITE_STANDALONE_ROUTE_BASE 必须是以 / 开始和结束的站内路径')
+  return {
+  base: mode === 'production' ? appBase : '/',
+  plugins: [
+    UnoCSS({ configFile: fileURLToPath(new URL('../../uno.config.ts', import.meta.url)) }),
+    vue(),
+    // 只复制运行时资源；渲染器由 UI 包按需装配，避免在子应用入口预加载整个 Office preset。
+    fileViewerRenderers({ copyAssets: true, inject: false }),
+    qiankun(),
+    preserveMicroEntry()
+  ],
   build: { rolldownOptions: {
     input: {
       index: fileURLToPath(new URL('./index.html', import.meta.url)),
@@ -44,4 +64,5 @@ export default defineConfig(({ mode }) => ({
   } },
   server: { port: 3001, strictPort: true },
   preview: { port: 4001, strictPort: true }
-}))
+  }
+})

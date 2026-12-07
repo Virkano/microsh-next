@@ -6,6 +6,6 @@ export default defineConfig({
   build: {
     emptyOutDir: false,
     lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index', cssFileName: 'art' },
-    rolldownOptions: { external: ['vue', '@microsh/ui', '@microsh/contracts', '@microsh/config'] }
+    rolldownOptions: { external: ['vue', '@microsh/ui', '@microsh/core'] }
   }
 })

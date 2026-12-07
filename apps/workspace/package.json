@@ -10,15 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@microsh/access": "workspace:^",
-    "@microsh/config": "workspace:^",
-    "@microsh/contracts": "workspace:^",
-    "@microsh/micro-runtime": "workspace:^",
+    "@file-viewer/core": "3.3.7",
+    "@microsh/charts": "workspace:^",
+    "@microsh/core": "workspace:^",
     "@microsh/ui": "workspace:^",
+    "pinia": "^4.1.0",
     "vue": "3.5.46",
     "vue-router": "4.6.5"
   },
   "devDependencies": {
+    "@file-viewer/vite-plugin": "3.3.7",
     "@qiankunjs/bundler-plugin": "0.0.1-rc.2",
     "@vitejs/plugin-vue": "6.0.11",
     "vite": "8.4.0",

@@ -1,5 +1,5 @@
 import { inject, type InjectionKey } from 'vue'
-import type { AppDefinition, AppManifest } from '@microsh/contracts'
+import type { AppDefinition, AppManifest } from '@microsh/core'
 
 export const manifestKey: InjectionKey<AppManifest> = Symbol('appManifest')
 

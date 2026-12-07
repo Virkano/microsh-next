@@ -10,17 +10,18 @@
 
 主应用已接入若依用户、角色、菜单、部门、岗位、字典、参数、通知、日志、在线用户和定时任务管理。页面按 URL 放在 `apps/shell/src/views/system/` 和 `views/monitor/`；共享的列表和编辑能力集中在 `apps/shell/src/admin/`。路由约定见 [主子应用文件路由](docs/file-based-routing.md)，模块结构见 [管理模块结构](docs/admin-module-structure.md)。
 
+主应用用 Pinia 管理会话、角色菜单和界面设置；每个子应用在挂载时创建独立 Pinia 实例。全局视觉样式统一在 `packages/ui/src/theme.css`，UnoCSS 从这些变量生成主、子应用共用的工具类；全仓 ESLint 和环境变量约定见 [前端工程约定](docs/frontend-conventions.md)。
+
 ## 结构
 
 | 目录 | 作用 | 交付方式 |
 | --- | --- | --- |
 | `apps/shell` | 主应用：登录、应用清单、路由拦截、统一布局、qiankun 挂载 | 独立静态站点 |
 | `apps/workspace` | 示例子应用：独立 Vue 3 路由与页面 | 独立静态目录 |
-| `packages/contracts` | 主子应用通信类型 | `@microsh/contracts` npm 包 |
-| `packages/access` | 若依菜单白名单映射、路由和按钮权限判断 | `@microsh/access` npm 包 |
-| `packages/micro-runtime` | Vue 3 子应用生命周期封装 | `@microsh/micro-runtime` npm 包 |
-| `packages/ui` | art-pro 主题与 ArtPageCard、ArtIconButton、ArtStatCard、ArtSearchBar、ArtTable | `@microsh/ui` npm 包 |
+| `packages/core` | 主子协议、权限、默认设置、工具方法、浏览器能力和 Vue 子应用生命周期 | `@microsh/core` npm 包 |
+| `packages/ui` | art-pro 主题、列表组件和可复用 Widgets | `@microsh/ui` npm 包 |
 | `packages/layout` | art-pro 布局结构、侧栏、顶栏、工作标签 | `@microsh/layout` npm 包 |
+| `packages/charts` | ECharts 注册与图表组件 | `@microsh/charts` npm 包 |
 
 包名统一使用你的 npm 组织 `@microsh`。`.npmrc` 让该组织的包从 `https://registry.npmjs.org/` 获取，其他包从 `https://registry.npmmirror.com/` 获取。仓库不保存 npm 令牌。
 
@@ -38,9 +39,9 @@ pnpm dev
 - 验证登录回跳：在未登录状态打开 `http://localhost:3000/workspace/detail/42`，输入若依账号、密码和验证码。示例数据库自带 `admin/admin123` 账号。
 - 只运行一个应用：`pnpm dev:shell` 或 `pnpm dev:workspace`。主应用挂载子应用时两个服务都必须运行。
 
-开发环境默认通过 `.env.local` 使用若依网关。若只想验证前端架构，可将 `VITE_AUTH_MODE` 改为 `demo`，此时任意非空账号和密码可登录，无需后端。
+开发环境默认使用若依登录。复制 `apps/shell/.env.example` 到 `.env.local` 后可配置网关代理；若只想验证前端架构，可将 `VITE_AUTH_MODE` 改为 `demo`，此时任意非空账号和密码可登录，无需后端。子应用的构建路径和独立运行路由前缀参考 `apps/workspace/.env.example`。子应用开发环境默认显示“本地路由”入口，可用 `VITE_SHOW_LOCAL_ROUTES=true/false` 控制；生产环境默认关闭。该入口读取 `views` 自动生成的路由并标注授权状态，不改变若依权限。
 
-主应用读取 `apps.dev.json`，通过 `http://localhost:3001/` 加载子应用。子应用的 Vite 插件把入口标记为 qiankun 生命周期模块；`@microsh/micro-runtime` 在主应用提供的容器里创建和卸载 Vue 实例。子应用也可以在自己的端口独立运行。主子应用分别从自己的 `views` 自动生成页面路由；挂载后由若依返回的角色路由控制准入。
+主应用读取 `apps.dev.json`，通过 `http://localhost:3001/` 加载子应用。子应用的 Vite 插件把入口标记为 qiankun 生命周期模块；`@microsh/core/runtime` 在主应用提供的容器里创建和卸载 Vue 实例。子应用也可以在自己的端口独立运行。主子应用分别从自己的 `views` 自动生成页面路由；挂载后由若依返回的角色路由控制准入。挂载时浏览器地址由主路由独占，子应用使用内存路由并通过 `HostBridge` 双向同步路径；独立运行时使用 Web History。顶部搜索以弹窗显示当前角色可见菜单，支持点击或方向键、回车跳转。
 
 主应用和子应用导入 `@microsh/ui/element.css`、`@microsh/ui/components.css`，主应用再导入 `@microsh/layout/style.css`。子应用可以直接 `import { ArtPageCard, ArtSearchBar, ArtTable } from '@microsh/ui'`。Element Plus 的 CSS 变量需要定义在文档根节点，因此 qiankun 对此子应用关闭 CSS `@scope` 隔离；子应用自有样式应统一写在应用根类（如 `.workspace-app`）之下。公共组件样式和设计变量由 `@microsh/ui` 统一版本管理。
 
@@ -50,6 +51,7 @@ Vite 8 默认会在普通 HTML 构建中移除未被页面自身使用的入口�
 
 ```bash
 pnpm typecheck
+pnpm lint
 pnpm build
 ```
 
@@ -71,30 +73,28 @@ pnpm build
 | `GET /api/system/menu/getRouters` | 携带 Bearer token，返回该角色可见的菜单路由 |
 | `DELETE /api/auth/logout` | 携带 Bearer token，退出登录 |
 
-主应用在加载路由前先校验会话。未登录访问 `/workspace/detail/42` 时，路由守卫跳转到 `/login?redirect=/workspace/detail/42`；登录后校验回跳路径属于已注册应用，再回到原地址。主应用同时从 `getInfo` 取得角色与按钮权限，从 `getRouters` 取得角色路由。主应用自动发现 `views` 中的页面，再按若依返回的路径授权；子应用也自动发现自己的页面，主应用只传递授权结果。前端判断控制菜单和页面访问；业务 API 仍须由若依服务端鉴权。token 当前放在本标签页 `sessionStorage`。
+主应用在加载路由前先校验会话。未登录访问 `/workspace/detail/42` 时，路由守卫跳转到 `/login?redirect=/workspace/detail/42`；登录后只允许同源站内回跳，未知路径由主路由显示 404。主应用同时从 `getInfo` 取得角色与按钮权限，从 `getRouters` 取得角色路由。主应用自动发现 `views` 中的页面，再按若依返回的路径授权；子应用也自动发现自己的页面，主应用只传递授权结果。403、404、500 异常页只在主应用维护，子应用通过 `HostBridge.showException` 通知主应用。前端判断控制菜单和页面访问；业务 API 仍须由若依服务端鉴权。token 当前放在本标签页 `sessionStorage`。
 
-首次初始化后执行 `/Users/zhaozhenchao/Kano/Java/RuoYi-Cloud/sql/microsh_workspace.sql`，为若依增加 6000–6003 号示例菜单和权限。管理员拥有概览、隐藏详情和按钮权限；普通角色只分配概览。若后续在若依后台修改角色菜单，用户重新登录或刷新页面时会重新获取权限。
+首次初始化先执行 `/Users/zhaozhenchao/Kano/Java/RuoYi-Cloud/sql/microsh_workspace.sql`，再执行 `deploy/sql/microsh_demo_catalog.sql`。已有环境执行后者即可清理旧混合示例菜单并写入组件中心、功能示例的授权路由。管理员拥有全部示例，普通角色默认只分配概览；其余页面在角色管理中授权。菜单展示由子应用的 `src/local-menu.ts` 维护，只有若依已授权的页面才显示；页面本身从 `views` 自动生成路由。若后续在若依后台修改角色菜单，用户重新登录或刷新页面时会重新获取权限。工具方法与组件归属见 [迁移说明](docs/art-pro-utils-widgets.md)。
 
 ## 增加子应用
 
-以 `apps/workspace` 为模板创建新的 Vue 3 应用，使用 `@microsh/contracts`、`@microsh/micro-runtime`、`@microsh/ui` 实现生命周期、统一组件和主子通信。为它分配唯一的 `name`、`routeBase`、开发端口和生产静态版本路径；把相同信息加入 `apps.dev.json`、`apps.json`，并在 Nginx 中新增该版本路径的静态映射。子应用在自己的 `views` 下建页面，按 [文件路由约定](docs/file-based-routing.md) 生成路径，再在若依菜单和角色中配置这些完整路径。构建时的 `APP_BASE` 与清单 `entry` 保持一致。
+以 `apps/workspace` 为模板创建新的 Vue 3 应用，使用 `@microsh/core`、`@microsh/core/runtime`、`@microsh/ui` 实现生命周期、统一组件和主子通信；需要图表时再安装 `@microsh/charts`。为它分配唯一的 `name`、`routeBase`、开发端口和生产静态版本路径；把相同信息加入 `apps.dev.json`、`apps.json`，并在 Nginx 中新增该版本路径的静态映射。子应用在自己的 `views` 下建页面，按 [文件路由约定](docs/file-based-routing.md) 生成路径，再在若依菜单和角色中配置这些完整路径。构建时的 `APP_BASE` 与清单 `entry` 保持一致。
 
 ## 私有包发布
 
-五个 `@microsh` 包已具备独立构建和打包元数据，还没有发布。先用你的 npm 账号登录组织仓库，并确认账号有 `@microsh` 包的发布权限，然后构建、检查包内容和发布：
+四个 `@microsh` 包具备独立构建和打包元数据。先用你的 npm 账号登录组织仓库，并确认账号有 `@microsh` 包的发布权限，然后构建、检查包内容和发布：
 
 ```bash
 npm login --scope=@microsh --registry=https://registry.npmjs.org/
 pnpm build:packages
-pnpm --filter @microsh/contracts pack
-pnpm --filter @microsh/access pack
-pnpm --filter @microsh/micro-runtime pack
+pnpm --filter @microsh/core pack
 pnpm --filter @microsh/ui pack
+pnpm --filter @microsh/charts pack
 pnpm --filter @microsh/layout pack
-pnpm --filter @microsh/contracts publish --registry=https://registry.npmjs.org/
-pnpm --filter @microsh/access publish --registry=https://registry.npmjs.org/
-pnpm --filter @microsh/micro-runtime publish --registry=https://registry.npmjs.org/
+pnpm --filter @microsh/core publish --registry=https://registry.npmjs.org/
 pnpm --filter @microsh/ui publish --registry=https://registry.npmjs.org/
+pnpm --filter @microsh/charts publish --registry=https://registry.npmjs.org/
 pnpm --filter @microsh/layout publish --registry=https://registry.npmjs.org/
 ```
 

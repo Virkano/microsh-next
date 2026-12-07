@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { ElEmpty, ElLoading, ElPagination, ElTable, ElTableColumn } from 'element-plus'
-import { defaultSystemSettings } from '@microsh/config'
+import { defaultSystemSettings } from '@microsh/core'
 
-/** art-pro table API, kept independent from the host application's stores. */
+/** 参考 art-pro 的表格接口，保持与主应用状态管理解耦。 */
 export interface ArtTableColumn {
   prop?: string
   label?: string

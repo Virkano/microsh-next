@@ -43,7 +43,7 @@ async function submit() {
       : undefined
     await login(username.value, password.value, challenge)
     await loadAccess(manifest)
-    await router.replace(safeDestination(route.query.redirect, manifest))
+    await router.replace(safeDestination(route.query.redirect))
   } catch (reason) {
     error.value = reason instanceof Error ? reason.message : '登录失败'
     if (!isDemoMode) void refreshCaptcha()

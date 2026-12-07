@@ -1,0 +1,20 @@
+{
+  "name": "@microsh/charts",
+  "version": "0.1.0",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "scripts": {
+    "build": "vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build",
+    "test": "pnpm build && node --test tests/*.test.mjs"
+  },
+  "dependencies": { "echarts": "6.0.0" },
+  "peerDependencies": { "vue": "^3.5.0" },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "vite": "8.4.0",
+    "vue-tsc": "3.3.14"
+  }
+}

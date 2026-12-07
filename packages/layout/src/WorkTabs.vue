@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
-import type { MenuNode } from "@microsh/contracts";
+import type { MenuNode } from "@microsh/core";
 import {
   ArtIcon,
   ElDropdown,
@@ -14,6 +14,7 @@ interface WorkTab {
   title: string;
 }
 type TabCommand = "refresh" | "current" | "left" | "right" | "others" | "all";
+const exceptionPaths = new Set(['/login', '/forbidden', '/403', '/404', '/500']);
 
 const props = defineProps<{
   menus: MenuNode[];
@@ -42,7 +43,8 @@ function readTabs(): WorkTab[] {
               tab.path.startsWith("/") &&
               !tab.path.startsWith("//") &&
               typeof tab.title === "string" &&
-              !["/login", "/forbidden"].includes(tab.path),
+              !exceptionPaths.has(tab.path) &&
+              tab.title !== '页面不存在' && tab.title !== '访问受限' && tab.title !== '页面加载失败',
           )
           .slice(-24)
       : [];
@@ -205,8 +207,8 @@ watch(
   ([path, title]) => {
     if (
       !path ||
-      ["/", "/login", "/forbidden"].includes(path) ||
-      title === "页面"
+      ["/", ...exceptionPaths].includes(path) ||
+      ["页面", "页面不存在", "访问受限", "页面加载失败"].includes(title)
     )
       return;
     const existing = tabs.value.find((tab) => tab.path === path);
@@ -222,7 +224,7 @@ watch(
   (menus) => {
     const allowed = collectPaths(menus);
     tabs.value = tabs.value.filter(
-      (tab) => allowed.has(tab.path) || (tab.path === props.activePath && !['/forbidden', '/login'].includes(props.activePath)),
+      (tab) => !exceptionPaths.has(tab.path) && (allowed.has(tab.path) || tab.path === props.activePath),
     );
     void revealActive();
   },
@@ -235,7 +237,7 @@ watch(
     try {
       localStorage.setItem(WORK_TABS_STORAGE_KEY, JSON.stringify(tabs.value));
     } catch {
-      /* storage unavailable */
+      /* 浏览器存储不可用时保持当前标签状态 */
     }
     void nextTick(updateScroll);
   },

@@ -1,8 +1,12 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import ExceptionView from './pages/ExceptionView.vue'
+import { installUiDirectives } from '@microsh/ui'
 import { loadManifest, manifestKey } from './manifest'
 import { createAppRouter } from './router'
-import { initializeSession, loadAccess } from './session'
+import { currentAccess, initializeSession, loadAccess } from './session'
+import { platformPinia } from './stores/platform'
+import 'virtual:uno.css'
 import '@microsh/ui/element.css'
 import '@microsh/ui/components.css'
 import '@microsh/layout/style.css'
@@ -14,13 +18,25 @@ async function start() {
   await loadAccess(manifest)
 
   const app = createApp(App)
+  // 每次渲染读取当前会话权限，切换账号后不保留旧指令结果。
+  installUiDirectives(app, () => currentAccess.value)
+  const router = createAppRouter(manifest)
+  app.use(platformPinia)
   app.provide(manifestKey, manifest)
-  app.use(createAppRouter(manifest))
+  app.use(router)
+  app.config.errorHandler = error => {
+    console.error(error)
+    if (router.currentRoute.value.name !== 'server-error') void router.replace('/500')
+  }
   app.mount('#app')
 }
 
 start().catch(error => {
   const root = document.querySelector('#app')
-  if (root) root.textContent = error instanceof Error ? error.message : '应用启动失败'
   console.error(error)
+  if (root) {
+    // 清单或权限初始化失败时路由尚未创建，直接挂载同一份 500 视图。
+    root.replaceChildren()
+    createApp(ExceptionView, { status: 500 }).mount(root)
+  }
 })

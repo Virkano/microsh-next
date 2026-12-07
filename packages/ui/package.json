@@ -10,19 +10,39 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./excel": {
+      "types": "./dist/excel.d.ts",
+      "import": "./dist/excel.js"
+    },
+    "./editor": {
+      "types": "./dist/editor.d.ts",
+      "import": "./dist/editor.js"
+    },
+    "./file-viewer": {
+      "types": "./dist/file-viewer.d.ts",
+      "import": "./dist/file-viewer.js"
+    },
+    "./editor.css": "./dist/editor.css",
     "./theme.css": "./dist/theme.css",
     "./element.css": "./dist/element.css",
     "./components.css": "./dist/art.css"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build && cp src/theme.css src/element.css dist/ && cp -R src/upstream dist/upstream"
+    "build": "vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build && cp src/theme.css src/element.css dist/ && cp node_modules/@wangeditor/editor/dist/css/style.css dist/editor.css && cp -R src/upstream/. dist/upstream"
   },
   "dependencies": {
     "@element-plus/icons-vue": "2.3.2",
+    "@file-viewer/preset-office": "3.3.7",
+    "@file-viewer/vue3": "3.3.7",
     "@iconify-json/ri": "^1.2.10",
     "@iconify/vue": "^5.0.5",
-    "@microsh/config": "workspace:^",
-    "element-plus": "2.11.2"
+    "@microsh/core": "workspace:^",
+    "@wangeditor/editor": "5.1.23",
+    "@wangeditor/editor-for-vue": "5.1.12",
+    "element-plus": "2.11.2",
+    "highlight.js": "11.10.0",
+    "qrcode.vue": "3.6.0",
+    "xlsx": "0.18.5"
   },
   "peerDependencies": {
     "vue": "^3.5.0"

@@ -1,15 +1,13 @@
 @import './upstream/art-pro-variables.css';
 
+/* 全局设计变量：主应用、子应用、UnoCSS 和 Element Plus 共用这一份颜色与尺寸。 */
 :root {
-  --el-color-primary: #5d87ff;
-  --el-color-primary-light-3: #8eabff;
-  --el-color-primary-light-5: #aec3ff;
-  --el-color-primary-light-7: #cedbff;
-  --el-color-primary-light-8: #dce5ff;
-  --el-color-primary-light-9: #eef2ff;
-  --el-color-primary-dark-2: #4a6ccc;
   --main-color: #5d87ff;
-  --custom-radius: .75rem;
+  --custom-radius: 0.5rem;
+  --microsh-page-width: 1320px;
+  --microsh-control-radius: calc(var(--custom-radius) / 3 + 2px);
+  --microsh-card-radius: calc(var(--custom-radius) / 2 + 2px);
+  --microsh-primary-mix-surface: #fff;
   --microsh-primary: var(--theme-color);
   --microsh-primary-soft: var(--el-color-primary-light-9);
   --microsh-ink: var(--art-gray-900);
@@ -17,20 +15,138 @@
   --microsh-surface: var(--default-box-color);
   --microsh-canvas: var(--default-bg-color);
   --microsh-border: var(--art-card-border);
-  --microsh-radius: calc(var(--custom-radius) / 2 + 2px);
-  --el-border-radius-base: calc(var(--custom-radius) / 3 + 2px);
+  --microsh-radius: var(--microsh-card-radius);
+  --el-color-primary: var(--main-color);
+  --el-color-primary-light-3: color-mix(
+    in srgb,
+    var(--main-color) 70%,
+    var(--microsh-primary-mix-surface)
+  );
+  --el-color-primary-light-5: color-mix(
+    in srgb,
+    var(--main-color) 50%,
+    var(--microsh-primary-mix-surface)
+  );
+  --el-color-primary-light-7: color-mix(
+    in srgb,
+    var(--main-color) 30%,
+    var(--microsh-primary-mix-surface)
+  );
+  --el-color-primary-light-8: color-mix(
+    in srgb,
+    var(--main-color) 20%,
+    var(--microsh-primary-mix-surface)
+  );
+  --el-color-primary-light-9: color-mix(
+    in srgb,
+    var(--main-color) 10%,
+    var(--microsh-primary-mix-surface)
+  );
+  --el-color-primary-dark-2: color-mix(in srgb, var(--main-color) 80%, black);
+  --el-border-radius-base: var(--microsh-control-radius);
+  --el-border-radius-small: var(--microsh-control-radius);
   --el-font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  font-family: var(--el-font-family);
+  color: var(--microsh-ink);
+  background: var(--microsh-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
-.dark {
-  --el-color-primary-light-7: #3c4d7d;
-  --el-color-primary-light-8: #303f68;
-  --el-color-primary-light-9: #263359;
+/* 浅色模式沿用 art-pro 的布局配色，并让独立运行的子应用使用相同色阶。 */
+:root:not(.dark) {
+  --art-gray-900: #252936;
+  --art-gray-800: #3c4555;
+  --art-gray-700: #5d6878;
+  --art-gray-600: #7d899b;
+  --art-gray-500: #9ca7b7;
+  --art-gray-300: #e6e9ef;
+  --art-card-border: #e9ebf0;
+  --default-bg-color: #f8f9fc;
 }
 
-.microsh-page { max-width: 1320px; margin: 0 auto; }
-.microsh-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 0 0 24px; }
-.microsh-page-heading h1 { color: var(--microsh-ink); font-size: clamp(28px, 3vw, 40px); letter-spacing: -.055em; margin: 4px 0 5px; }
-.microsh-page-heading p { color: var(--microsh-muted); font-size: 13px; margin: 0; }
-.microsh-eyebrow { color: var(--theme-color); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.microsh-panel { background: var(--microsh-surface); border: 1px solid var(--microsh-border); border-radius: var(--microsh-radius); }
+:root.dark {
+  /* 主题浅色阶混入深色底色，避免深色模式下出现白色高亮块。 */
+  --microsh-primary-mix-surface: #161d2d;
+}
+
+/* 色弱模式统一降低界面饱和度，主应用和子应用无需逐页修改颜色。 */
+:root.color-weak {
+  filter: saturate(0.65);
+}
+
+/* 基础重置只在公共主题中维护，所有应用加载 @microsh/ui/element.css 即可获得。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Element Plus 在组件节点重新定义圆角变量，因此需要在同级选择器覆盖。 */
+.el-card {
+  --el-card-border-radius: var(--microsh-card-radius);
+}
+
+.el-dialog {
+  --el-dialog-border-radius: var(--microsh-card-radius);
+}
+
+.el-popover {
+  --el-popover-border-radius: var(--microsh-card-radius);
+}
+
+/* 跨应用共用的页面标题区；页面独有布局仍由各应用自行编写。 */
+.microsh-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 24px;
+}
+
+.microsh-page-heading h1 {
+  color: var(--microsh-ink);
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.055em;
+  margin: 4px 0 5px;
+}
+
+.microsh-page-heading p {
+  color: var(--microsh-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.microsh-eyebrow {
+  color: var(--theme-color);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.microsh-panel {
+  background: var(--microsh-surface);
+  border: 1px solid var(--microsh-border);
+  border-radius: var(--microsh-radius);
+}

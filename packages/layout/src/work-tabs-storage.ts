@@ -4,6 +4,6 @@ export function clearWorkTabs(): void {
   try {
     localStorage.removeItem(WORK_TABS_STORAGE_KEY)
   } catch {
-    // Storage may be unavailable in private browsing.
+    // 隐私浏览模式可能禁用本地存储。
   }
 }

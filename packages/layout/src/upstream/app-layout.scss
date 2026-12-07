@@ -32,7 +32,7 @@
         width: calc(100% - 40px);
         margin: auto;
 
-        // 子页面默认 style
+        // 子页面默认容器样式，保留 art-pro 原始布局结构作参考。
         .page-content {
           position: relative;
           box-sizing: border-box;

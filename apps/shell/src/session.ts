@@ -1,17 +1,17 @@
-import { shallowRef } from 'vue'
-import type { AccessSnapshot, AppManifest, Session } from '@microsh/contracts'
-import { buildAccess, type RuoYiRoute } from '@microsh/access'
+import { storeToRefs } from 'pinia'
+import type { AppManifest, Session } from '@microsh/core'
+import { buildAccess, type RuoYiRoute } from '@microsh/core/ruoyi'
 import { clearWorkTabs } from '@microsh/layout'
 import { shellPages } from './page-routes'
+import { platformPinia, useSessionStore } from './stores/platform'
 
 const DEMO_SESSION_KEY = 'microsh-demo-session'
 const RUOYI_TOKEN_KEY = 'microsh-ruoyi-token'
 
 export function ruoyiToken(): string | null { return sessionStorage.getItem(RUOYI_TOKEN_KEY) }
 
-export const isDemoMode = import.meta.env.DEV && import.meta.env.VITE_AUTH_MODE !== 'ruoyi'
-export const currentSession = shallowRef<Session | null>(null)
-export const currentAccess = shallowRef<AccessSnapshot>({ menus: [], routes: [], roles: [], permissions: [] })
+export const isDemoMode = import.meta.env.DEV && import.meta.env.VITE_AUTH_MODE === 'demo'
+export const { currentSession, currentAccess } = storeToRefs(useSessionStore(platformPinia))
 
 interface RuoYiResult<T> {
   code: number

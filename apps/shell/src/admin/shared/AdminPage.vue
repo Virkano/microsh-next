@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { hasPermission, normalizeMenuIcon } from "@microsh/access";
+import { hasPermission } from "@microsh/core";
+import { normalizeMenuIcon } from "@microsh/core/ruoyi";
 import {
   ArtButtonMore,
   ArtButtonTable,
@@ -10,13 +11,12 @@ import {
   ArtSearchBar,
   ArtTable,
   ArtTableHeader,
+  ArtTreePanel,
   ElButton,
-  ElInput,
   ElTag,
-  ElTree,
 } from "@microsh/ui";
 import { modules, type Module } from "../modules";
-import { filterTree, type AdminRow } from "../tree";
+import type { AdminRow } from "../tree";
 import { useAdminTable } from "../useAdminTable";
 import { useAdminEditor } from "../useAdminEditor";
 import { useAdminActions } from "../useAdminActions";
@@ -44,7 +44,6 @@ const module = computed<Module>(
 );
 const selectedDeptId = ref<number | null>(null);
 const selectedDeptName = ref("");
-const deptFilter = ref("");
 const moduleKey = () => props.moduleKey;
 const can = (action: string) =>
   hasPermission(currentAccess.value, `${module.value.permission}:${action}`);
@@ -92,16 +91,6 @@ const editor = useAdminEditor({
 const { deptTree, loadOptions, add, edit, remove } = editor;
 const actions = useAdminActions({ moduleKey, module, can, load });
 const { moreActions, onMore, refreshCache, cleanLogs } = actions;
-const filteredDeptTree = computed(() => {
-  const term = deptFilter.value.trim().toLowerCase();
-  return term
-    ? filterTree(deptTree.value, (node) =>
-        String(node.label || "")
-          .toLowerCase()
-          .includes(term),
-      )
-    : deptTree.value;
-});
 function selectDept(node: AdminRow) {
   selectedDeptId.value = Number(node.deptId);
   selectedDeptName.value = String(node.deptName);
@@ -168,35 +157,15 @@ onMounted(() => {
     class="admin-page"
     :class="{ 'admin-page--with-dept': props.moduleKey === 'user' }"
   >
-    <aside
+    <ArtTreePanel
       v-if="props.moduleKey === 'user'"
-      class="admin-dept-panel art-card-xs"
-    >
-      <div class="admin-dept-panel__heading">
-        <strong>部门结构</strong
-        ><ElButton
-          v-if="selectedDeptId !== null"
-          link
-          type="primary"
-          @click="clearDept"
-          >清除</ElButton
-        >
-      </div>
-      <ElInput
-        v-model="deptFilter"
-        placeholder="搜索部门"
-        clearable
-        class="admin-dept-panel__search"
-      />
-      <ElTree
-        :data="filteredDeptTree"
-        node-key="id"
-        default-expand-all
-        highlight-current
-        :props="{ label: 'label', children: 'children' }"
-        @node-click="selectDept"
-      />
-    </aside>
+      class="admin-dept-panel"
+      title="部门结构"
+      :data="deptTree"
+      :selected-label="selectedDeptName"
+      @select="selectDept"
+      @clear="clearDept"
+    />
     <div class="admin-page__content">
       <ArtSearchBar
         :key="`${props.moduleKey}:${dictMode}`"
@@ -401,42 +370,18 @@ onMounted(() => {
 .admin-page {
   min-width: 0;
 }
+
 .admin-page--with-dept {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
 }
+
 .admin-page__content {
   min-width: 0;
 }
-.admin-dept-panel {
-  position: sticky;
-  top: 110px;
-  min-height: 460px;
-  padding: 16px;
-  background: var(--default-box-color);
-  border: 1px solid var(--art-card-border);
-  border-radius: calc(var(--custom-radius) / 2 + 2px);
-}
-.admin-dept-panel__heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  font-size: 14px;
-  color: var(--art-gray-900);
-}
-.admin-dept-panel__search {
-  margin-bottom: 12px;
-}
-.admin-dept-panel :deep(.el-tree) {
-  background: transparent;
-}
-.admin-dept-panel :deep(.el-tree-node__content) {
-  height: 34px;
-  border-radius: 6px;
-}
+
 .admin-error {
   padding: 12px 14px;
   margin: 0 0 12px;
@@ -444,34 +389,41 @@ onMounted(() => {
   color: #ad3838;
   background: #fff1f1;
 }
+
 .admin-row-actions {
   display: flex;
   align-items: center;
   gap: 4px;
   white-space: nowrap;
 }
+
 .admin-row-actions :deep(.el-button) {
   margin-left: 0;
 }
+
 @media (max-width: 1050px) {
   .admin-page--with-dept {
     grid-template-columns: 1fr;
   }
+
   .admin-dept-panel {
     position: static;
     min-height: 0;
   }
 }
+
 .admin-menu-icon {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   color: var(--art-gray-700);
 }
+
 .admin-menu-icon .art-icon {
   font-size: 17px;
   flex: none;
 }
+
 .admin-menu-icon small {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -479,9 +431,11 @@ onMounted(() => {
   color: var(--art-gray-500);
   font-size: 11px;
 }
+
 .admin-muted {
   color: var(--art-gray-400);
 }
+
 .admin-text-link {
   padding: 0;
   border: 0;
@@ -491,25 +445,31 @@ onMounted(() => {
   cursor: pointer;
   text-align: left;
 }
+
 .admin-text-link:hover {
   text-decoration: underline;
 }
+
 .admin-text-link:focus-visible {
   outline: 2px solid var(--theme-color);
   outline-offset: 3px;
   border-radius: 2px;
 }
+
 .admin-dict-type {
   max-width: 210px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .admin-page :deep(.el-table__body tr .el-table__cell) {
   height: 49px;
 }
+
 .admin-page :deep(.el-table__expand-icon) {
   color: var(--art-gray-500);
 }
+
 .admin-page :deep(.el-table__expand-icon:hover) {
   color: var(--theme-color);
 }

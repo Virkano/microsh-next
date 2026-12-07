@@ -1,5 +1,5 @@
 import { computed, ref, watch, type ComputedRef, type Ref } from "vue";
-import { defaultSystemSettings } from "@microsh/config";
+import { defaultSystemSettings } from "@microsh/core";
 import {
   ElMessage,
   ElMessageBox,
@@ -240,7 +240,7 @@ export function useAdminTable(ctx: TableContext) {
             ? key !== "parentName" && key !== "component"
             : ctx.moduleKey() !== "user" ||
               (key !== "phonenumber" && key !== "createTime"),
-          sortable: Boolean(sortColumns[activeModuleKey.value]?.[key])
+          sortable: sortColumns[activeModuleKey.value]?.[key]
             ? ("custom" as const)
             : false,
           showOverflowTooltip: true,

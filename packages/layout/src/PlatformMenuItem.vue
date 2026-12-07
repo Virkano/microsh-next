@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MenuNode } from "@microsh/contracts";
+import type { MenuNode } from "@microsh/core";
 import { ArtIcon, ElMenuItem, ElSubMenu } from "@microsh/ui";
 
 defineOptions({ name: "PlatformMenuItem" });

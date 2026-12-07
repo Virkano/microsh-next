@@ -7,7 +7,7 @@
 ```text
 apps/shell/src/
 ├── router.ts、page-routes.ts          登录守卫与 views 文件路由
-├── pages/                            登录、403、404、微应用挂载页
+├── pages/                            登录、统一异常页、微应用挂载页
 ├── views/system/                    系统管理页，目录对应 URL
 │   ├── user/、role/、menu/ ...        各模块的 index.vue 与 module.ts
 │   ├── log/operlog/、log/logininfor/ 日志页面

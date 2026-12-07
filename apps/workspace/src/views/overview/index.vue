@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed, inject, ref, watch, type InjectionKey } from 'vue'
-import { defaultSystemSettings } from '@microsh/config'
-import { hostBridgeKey, type HostBridge } from '@microsh/contracts'
+import { storeToRefs } from 'pinia'
+import { defaultSystemSettings } from '@microsh/core'
+import { hostBridgeKey, type HostBridge } from '@microsh/core'
 import { ArtPageCard, ArtSearchBar, ArtStatCard, ArtTable, ArtTableHeader, ElButton, ElTag, House, Menu, UserFilled, type ArtTableColumn, type ArtTableOptions } from '@microsh/ui'
+import { useWorkspaceStore } from '../../stores/workspace'
 
 const bridge = inject(hostBridgeKey as InjectionKey<HostBridge>)!
-const access = ref(bridge.getAccess())
+const workspaceStore = useWorkspaceStore()
+const { access } = storeToRefs(workspaceStore)
 const query = ref<Record<string, unknown>>({})
 const page = ref(1)
 const pageSize = ref(defaultSystemSettings.table.pageSize)
@@ -23,7 +26,7 @@ const columns = ref<ArtTableColumn[]>([
 ])
 const tableOptions = ref<ArtTableOptions>({ size: defaultSystemSettings.table.size, stripe: defaultSystemSettings.table.stripe, border: defaultSystemSettings.table.border, headerBackground: defaultSystemSettings.table.headerBackground })
 const showSearchBar = ref(defaultSystemSettings.display.showListSearch)
-function refreshData() { access.value = bridge.getAccess() }
+function refreshData() { workspaceStore.setAccess(bridge.getAccess()) }
 </script>
 
 <template>

@@ -1,0 +1,18 @@
+{
+  "name": "@microsh/core",
+  "version": "0.1.0",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./ruoyi": { "types": "./dist/ruoyi.d.ts", "import": "./dist/ruoyi.js" },
+    "./runtime": { "types": "./dist/runtime/index.d.ts", "import": "./dist/runtime/index.js" },
+    "./browser": { "types": "./dist/browser/index.d.ts", "import": "./dist/browser/index.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "pnpm build && node --test tests/*.test.mjs"
+  },
+  "peerDependencies": { "vue": "^3.5.0" },
+  "sideEffects": false
+}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from "vue";
-import { normalizeMenuIcon } from "@microsh/access";
+import { normalizeMenuIcon } from "@microsh/core/ruoyi";
 import {
   ArtIconPicker,
   ElButton,
@@ -159,17 +159,21 @@ const state = reactive(props.editor);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 18px;
 }
+
 .admin-form :deep(.el-form-item) {
   margin-bottom: 18px;
 }
+
 .admin-form :deep(.el-form-item:nth-child(2n + 1):last-child) {
   grid-column: 1/-1;
 }
+
 .admin-form :deep(.el-select),
 .admin-form :deep(.el-tree-select),
 .admin-form :deep(.el-input-number) {
   width: 100%;
 }
+
 .admin-permission-tree {
   width: 100%;
   max-height: 300px;
@@ -178,9 +182,24 @@ const state = reactive(props.editor);
   border-radius: 6px;
   padding: 8px;
 }
-.admin-permission-field { grid-column: 1 / -1; }
-.admin-permission-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; width: 100%; margin-bottom: 10px; }
-.admin-permission-actions :deep(.el-checkbox) { margin-right: 0; }
+
+.admin-permission-field {
+  grid-column: 1 / -1;
+}
+
+.admin-permission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.admin-permission-actions :deep(.el-checkbox) {
+  margin-right: 0;
+}
+
 @media (max-width: 700px) {
   .admin-form {
     grid-template-columns: 1fr;

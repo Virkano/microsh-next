@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { MicroApp } from '@qiankunjs/vue'
 import { useRouter } from 'vue-router'
-import type { AppDefinition, HostBridge } from '@microsh/contracts'
-import { canVisit, hasPermission } from '@microsh/access'
+import type { AppDefinition, ExceptionStatus, HostBridge } from '@microsh/core'
+import { canVisit, hasPermission } from '@microsh/core'
 import { useManifest } from '../manifest'
 import { currentAccess, currentSession, isDemoMode } from '../session'
+import MicroAppErrorRedirect from './MicroAppErrorRedirect.vue'
 
 const { definition } = defineProps<{ definition: AppDefinition }>()
 const router = useRouter()
@@ -12,6 +13,8 @@ const manifest = useManifest()
 
 const bridge: HostBridge = {
   routeBase: definition.routeBase,
+  getCurrentPath: () => router.currentRoute.value.fullPath,
+  onPathChange: listener => router.afterEach(to => listener(to.fullPath)),
   getSession: () => currentSession.value,
   getAccess: () => currentAccess.value,
   canVisit: path => isDemoMode || canVisit(currentAccess.value, path),
@@ -23,13 +26,20 @@ const bridge: HostBridge = {
     )
     if (!allowed || (!isDemoMode && !canVisit(currentAccess.value, url.pathname))) throw new Error('当前角色无权访问目标路由')
     await router.push(`${url.pathname}${url.search}${url.hash}`)
+  },
+  async showException(status: ExceptionStatus) {
+    await router.replace(`/${status}`)
   }
 }
 
 const appProps = { bridge }
-// Element Plus defines variables on :root; qiankun CSS @scope would hide them.
-// Child styles must use an app-specific root class to avoid cross-app collisions.
+// Element Plus 将变量定义在 :root；qiankun 的 CSS @scope 会遮蔽这些变量。
+// 子应用样式必须使用应用专属根类，避免主子应用之间出现选择器冲突。
 const settings = { sandbox: { styleIsolation: false } }
+function onMicroAppError(error: Error) {
+  console.error(error)
+  void bridge.showException(500)
+}
 </script>
 
 <template>
@@ -47,10 +57,7 @@ const settings = { sandbox: { styleIsolation: false } }
         <div v-if="loading" class="micro-feedback" role="status">正在载入 {{ definition.title }}…</div>
       </template>
       <template #error-boundary="{ error }">
-        <div class="micro-feedback micro-feedback-error" role="alert">
-          <strong>子应用加载失败</strong>
-          <span>{{ error.message }}</span>
-        </div>
+        <MicroAppErrorRedirect :error="error" @failed="onMicroAppError" />
       </template>
     </MicroApp>
   </div>

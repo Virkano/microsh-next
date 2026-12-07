@@ -1,20 +1,21 @@
-/* From Virkano/art-pro src/assets/styles/core/tailwind.css, commit 7500d1d. */
-/* ==================== Light Mode Variables ==================== */
+/* 来源：Virkano/art-pro 的 src/assets/styles/core/tailwind.css，提交 7500d1d。 */
+
+/* 浅色模式变量 */
 :root {
-  /* Base Colors */
-  --art-color: #ffffff;
+  /* 基础颜色 */
+  --art-color: #fff;
   --theme-color: var(--main-color);
 
-  /* Theme Colors - OKLCH Format */
-  --art-primary: oklch(0.7 0.23 260);
-  --art-secondary: oklch(0.72 0.19 231.6);
-  --art-error: oklch(0.73 0.15 25.3);
-  --art-info: oklch(0.58 0.03 254.1);
-  --art-success: oklch(0.78 0.17 166.1);
-  --art-warning: oklch(0.78 0.14 75.5);
-  --art-danger: oklch(0.68 0.22 25.3);
+  /* 语义主题色：使用 OKLCH 色彩空间 */
+  --art-primary: oklch(70% 0.23 260deg);
+  --art-secondary: oklch(72% 0.19 231.6deg);
+  --art-error: oklch(73% 0.15 25.3deg);
+  --art-info: oklch(58% 0.03 254.1deg);
+  --art-success: oklch(78% 0.17 166.1deg);
+  --art-warning: oklch(78% 0.14 75.5deg);
+  --art-danger: oklch(68% 0.22 25.3deg);
 
-  /* Gray Scale - Light Mode */
+  /* 浅色灰阶 */
   --art-gray-100: #f9fafb;
   --art-gray-200: #f2f4f5;
   --art-gray-300: #e6eaeb;
@@ -25,32 +26,31 @@
   --art-gray-800: #383853;
   --art-gray-900: #323251;
 
-  /* Border Colors */
-  --art-card-border: rgba(0, 0, 0, 0.08);
-
+  /* 边框颜色 */
+  --art-card-border: rgb(0 0 0 / 8%);
   --default-border: #e2e8ee;
   --default-border-dashed: #dbdfe9;
 
-  /* Background Colors */
+  /* 背景颜色 */
   --default-bg-color: #fafbfc;
-  --default-box-color: #ffffff;
+  --default-box-color: #fff;
 
-  /* Hover Color */
+  /* 悬浮颜色 */
   --art-hover-color: #edeff0;
 
-  /* Active Color */
+  /* 激活颜色 */
   --art-active-color: #f2f4f5;
 
-  /* Element Component Active Color */
+  /* Element Plus 组件激活颜色 */
   --art-el-active-color: #f2f4f5;
 }
 
-/* ==================== Dark Mode Variables ==================== */
+/* 深色模式变量 */
 .dark {
-  /* Base Colors */
-  --art-color: #000000;
+  /* 基础颜色 */
+  --art-color: #000;
 
-  /* Gray Scale - Dark Mode */
+  /* 深色灰阶 */
   --art-gray-100: #110f0f;
   --art-gray-200: #17171c;
   --art-gray-300: #393946;
@@ -61,23 +61,21 @@
   --art-gray-800: #c7c7d1;
   --art-gray-900: #e3e3e8;
 
-  /* Border Colors */
-  --art-card-border: rgba(255, 255, 255, 0.08);
-
-  --default-border: rgba(255, 255, 255, 0.1);
+  /* 边框颜色 */
+  --art-card-border: rgb(255 255 255 / 8%);
+  --default-border: rgb(255 255 255 / 10%);
   --default-border-dashed: #363843;
 
-  /* Background Colors */
+  /* 背景颜色 */
   --default-bg-color: #070707;
   --default-box-color: #161618;
 
-  /* Hover Color */
+  /* 悬浮颜色 */
   --art-hover-color: #252530;
 
-  /* Active Color */
+  /* 激活颜色 */
   --art-active-color: #202226;
 
-  /* Element Component Active Color */
+  /* Element Plus 组件激活颜色 */
   --art-el-active-color: #2e2e38;
 }
-

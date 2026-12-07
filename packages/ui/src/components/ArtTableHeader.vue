@@ -3,9 +3,9 @@ import { onUnmounted, ref, watch } from 'vue'
 import { ElCheckbox, ElDropdown, ElDropdownItem, ElDropdownMenu, ElPopover, ElScrollbar, ElTooltip } from 'element-plus'
 import { FullScreen, Operation, Refresh, Search, Setting } from '@element-plus/icons-vue'
 import type { ArtTableColumn, ArtTableOptions } from './ArtTable.vue'
-import { defaultSystemSettings } from '@microsh/config'
+import { defaultSystemSettings } from '@microsh/core'
 
-/** art-pro toolbar interaction adapted to work per table, with local persistence instead of a global Pinia store. */
+/** 参考 art-pro 工具栏交互；每张表独立保存偏好，不依赖全局 Pinia store。 */
 const props = withDefaults(defineProps<{ loading?: boolean; storageKey?: string; showSearch?: boolean }>(), { loading: false, storageKey: '', showSearch: true })
 const columns = defineModel<ArtTableColumn[]>('columns', { required: true })
 const options = defineModel<ArtTableOptions>('options', { required: true })
@@ -33,7 +33,7 @@ function restore() {
       const remaining = columns.value.filter(item => !value.columns?.some(saved => saved.key === keyOf(item)))
       columns.value = [...ordered, ...remaining]
     }
-  } catch { /* ignore a damaged local preference */ }
+  } catch { /* 忽略损坏的本地表格偏好 */ }
 }
 function persist() {
   if (!props.storageKey) return

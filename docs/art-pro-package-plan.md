@@ -1,5 +1,7 @@
 # art-pro 功能盘点与 Microsh 拆包方案
 
+> 本文件保留早期功能归属分析。当前发布包结构以 [四包收敛方案](./package-consolidation-plan.md) 和仓库 `packages/` 为准；下文的旧包名不再作为发布指引。
+
 > 盘点基线：[Virkano/art-pro](https://github.com/Virkano/art-pro/tree/7500d1d2f331f8e7919676dff263f3b504447831)，提交 `7500d1d2f331f8e7919676dff263f3b504447831`。对照目录为本项目 `cmc-next`。本文是实现清单和归属约定，不表示列出的功能都已实现。此次只做源码盘点与方案，不运行构建或类型检查。
 
 ## 1. 源项目的真实边界
@@ -81,7 +83,7 @@ art-pro 是单体 Vue 3 管理前端。`src` 有 384 个文件，主要落在 `v
 | `forms/art-wang-editor`、`media/art-cutter-img`、`art-video-player` | 分别放 `@microsh/extras/editor`、`image`、`video`，按需异步加载；不拖入核心 UI |
 | `others/art-menu-right`、`art-watermark`、`forms/art-drag-verify`、`text-effect/*`、二维码示例 | 通用但可选的 UI 扩展；拖拽验证不视为后端安全校验 |
 | `business/comment-widget`、`layouts/art-chat-window`、`utils/socket/*` | 评论/聊天业务模块，留具体业务子应用；socket 工具只有出现第二个使用者时再抽包 |
-| `views/template/*`、`views/widgets/*`、`views/examples/*` | 演示/组件文档页，不进生产主应用路由；可建独立 showcase 应用作为包验收与使用示例 |
+| `apps/workspace/src/views/components/*`、`views/examples/*` | 子应用本地组件目录与功能示例页，供公共包验收和用法展示；若依菜单只负责角色授权 |
 
 ### 3.5 路由、权限、接口及页面
 

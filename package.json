@@ -7,15 +7,31 @@
     "node": ">=24"
   },
   "scripts": {
-    "build:packages": "pnpm --filter @microsh/config build && pnpm --filter @microsh/contracts build && pnpm --filter @microsh/access build && pnpm --filter @microsh/micro-runtime build && pnpm --filter @microsh/ui build && pnpm --filter @microsh/layout build",
+    "build:packages": "pnpm --filter @microsh/core build && pnpm --filter @microsh/ui build && pnpm --filter @microsh/charts build && pnpm --filter @microsh/layout build",
     "dev": "pnpm build:packages && pnpm --parallel --filter @microsh/shell --filter @microsh/workspace dev",
     "dev:shell": "pnpm build:packages && pnpm --filter @microsh/shell dev",
     "dev:workspace": "pnpm build:packages && pnpm --filter @microsh/workspace dev",
     "typecheck": "pnpm build:packages && pnpm --filter @microsh/shell typecheck && pnpm --filter @microsh/workspace typecheck",
+    "lint": "eslint . && pnpm style:lint",
+    "lint:fix": "eslint . --fix && pnpm style:fix",
+    "style:lint": "stylelint \"apps/**/*.{css,scss,vue}\" \"packages/**/*.{css,scss,vue}\"",
+    "style:fix": "stylelint \"apps/**/*.{css,scss,vue}\" \"packages/**/*.{css,scss,vue}\" --fix && pnpm style:format",
+    "style:format": "node scripts/format-styles.mjs",
     "build": "pnpm build:packages && pnpm --filter @microsh/workspace build && pnpm --filter @microsh/shell build"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "24.19.4",
-    "typescript": "5.9.3"
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "postcss-html": "2.0.1",
+    "postcss-scss": "4.0.9",
+    "prettier": "3.6.2",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "unocss": "^66.13.0"
   }
 }

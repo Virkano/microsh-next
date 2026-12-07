@@ -4,4 +4,5 @@ packages:
 
 allowBuilds:
   '@parcel/watcher': true
+  es5-ext: false
   vue-demi: true

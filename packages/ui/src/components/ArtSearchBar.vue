@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, toRaw, watch, type Component } from 'vue'
 import { ElButton, ElCascader, ElCheckbox, ElCheckboxGroup, ElCol, ElDatePicker, ElForm, ElFormItem, ElInput, ElInputNumber, ElInputTag, ElOption, ElRadio, ElRadioGroup, ElRate, ElRow, ElSelect, ElSlider, ElSwitch, ElTimePicker, ElTimeSelect, ElTreeSelect, type FormInstance, type FormRules } from 'element-plus'
-import { defaultSystemSettings } from '@microsh/config'
+import { defaultSystemSettings } from '@microsh/core'
 
-/** Adapted from art-pro's configurable ArtSearchBar; the package has no app store or i18n dependency. */
+/** 参考 art-pro 的可配置搜索栏；公共包不依赖应用级 store 或国际化实例。 */
 export interface ArtSearchItem {
   key: string
   label: string

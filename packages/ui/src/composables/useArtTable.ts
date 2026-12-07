@@ -1,6 +1,6 @@
 import { onMounted, reactive, ref, type Ref } from 'vue'
 import type { ArtPagination } from '../components/ArtTable.vue'
-import { defaultSystemSettings } from '@microsh/config'
+import { defaultSystemSettings } from '@microsh/core'
 
 export interface ArtTableResult<T> { rows: T[]; total: number }
 export interface ArtTableRequest { pageNum: number; pageSize: number; orderByColumn?: string; isAsc?: 'asc' | 'desc'; [key: string]: unknown }
@@ -11,7 +11,7 @@ export interface UseArtTableOptions<T> {
   paginated?: boolean
   initialSearch?: Record<string, unknown>
 }
-/** Request state, server pagination, applied filters, remote sorting and latest-response protection. */
+/** 统一管理请求状态、服务端分页、已提交筛选条件、远程排序和过期响应保护。 */
 export function useArtTable<T>(options: UseArtTableOptions<T>) {
   const data = ref<T[]>([]) as Ref<T[]>
   const loading = ref(false)
