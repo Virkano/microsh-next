@@ -19,8 +19,8 @@ declare global {
   }
 }
 
-// 子应用可独立运行，也可挂载到主应用；Worker 始终从自身部署基址加载。
-setDefaultFileViewerAssetBaseUrl(import.meta.env.BASE_URL)
+// qiankun 开发时主子应用可能跨域；以当前脚本所在域名解析部署基址，避免 Worker 请求落到主应用。
+setDefaultFileViewerAssetBaseUrl(new URL(import.meta.env.BASE_URL, import.meta.url))
 
 const lifecycle = createVueMicroApp(({ bridge }) => {
   const app = createApp(App)

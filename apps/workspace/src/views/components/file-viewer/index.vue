@@ -4,9 +4,14 @@ import { ArtIcon, ElButton, ElDialog, ElInput } from '@microsh/ui'
 import { ArtFileViewer, type FileViewerLifecycleContext } from '@microsh/ui/file-viewer'
 import DemoPage from '../../../components/DemoPage.vue'
 
-const sampleUrl = `${import.meta.env.BASE_URL}file-viewer-demo.pdf`
-const urlInput = ref(sampleUrl)
-const activeUrl = ref(sampleUrl)
+// 子应用挂载到其他端口的主应用时，示例文件仍从子应用自身的域名读取。
+const assetBase = new URL(import.meta.env.BASE_URL, import.meta.url)
+const samplePdfUrl = new URL('file-viewer-demo.pdf', assetBase).href
+const sampleWordUrl = new URL('file-viewer-demo.docx', assetBase).href
+const urlInput = ref(samplePdfUrl)
+const filenameInput = ref('')
+const activeUrl = ref(samplePdfUrl)
+const activeName = ref('')
 const activeFile = shallowRef<File>()
 const fileInput = ref<HTMLInputElement>()
 const viewerKey = ref(0)
@@ -22,6 +27,7 @@ function previewUrl() {
   }
   activeFile.value = undefined
   activeUrl.value = url
+  activeName.value = filenameInput.value.trim()
   status.value = '正在读取文件地址…'
   viewerKey.value += 1
 }
@@ -32,17 +38,20 @@ function chooseFile(event: Event) {
   if (!file) return
   activeFile.value = file
   activeUrl.value = ''
+  activeName.value = ''
   status.value = `正在预览 ${file.name}…`
   viewerKey.value += 1
   // 同一个文件可以连续选择两次。
   input.value = ''
 }
 
-function restoreSample() {
-  urlInput.value = sampleUrl
+function loadSample(url: string, label: string) {
+  urlInput.value = url
+  filenameInput.value = ''
   activeFile.value = undefined
-  activeUrl.value = sampleUrl
-  status.value = '示例 PDF 已就绪'
+  activeUrl.value = url
+  activeName.value = ''
+  status.value = `${label}已就绪`
   viewerKey.value += 1
 }
 
@@ -61,7 +70,7 @@ function onError(message: string) {
     description="通过公共 UI 包预览 PDF 和 Office 文件；可传入本地 File 或可直接访问的 URL。"
     import-name="ArtFileViewer"
     import-from="@microsh/ui/file-viewer"
-    :code="`import { ArtFileViewer } from '@microsh/ui/file-viewer'\n\n<ArtFileViewer :file='file' :height='560' />\n<ArtFileViewer :url='fileUrl' :height='560' />`"
+    :code="`import { ArtFileViewer } from '@microsh/ui/file-viewer'\n\n<ArtFileViewer :file='file' :height='560' />\n<ArtFileViewer :url='fileUrl' name='contract.docx' :height='560' />`"
   >
     <div class="file-demo__controls">
       <div class="file-demo__source">
@@ -76,6 +85,12 @@ function onError(message: string) {
         </ElInput>
         <ElButton type="primary" @click="previewUrl">预览地址</ElButton>
       </div>
+      <ElInput
+        v-model="filenameInput"
+        class="file-demo__name"
+        placeholder="URL 无扩展名时填写文件名，如 contract.docx"
+        aria-label="文件名（可选）"
+      />
       <div class="file-demo__actions">
         <input
           ref="fileInput"
@@ -86,7 +101,8 @@ function onError(message: string) {
           @change="chooseFile"
         />
         <ElButton @click="fileInput?.click()"><ArtIcon name="ri:upload-2-line" />选择本地文件</ElButton>
-        <ElButton @click="restoreSample">恢复示例</ElButton>
+        <ElButton @click="loadSample(samplePdfUrl, 'PDF 示例')">PDF 示例</ElButton>
+        <ElButton @click="loadSample(sampleWordUrl, 'Word 示例')">Word 示例</ElButton>
         <ElButton @click="dialogOpen = true">弹窗预览</ElButton>
       </div>
     </div>
@@ -96,13 +112,14 @@ function onError(message: string) {
       :key="viewerKey"
       :file="activeFile"
       :url="activeUrl"
+      :name="activeName"
       :height="560"
       @load-complete="onLoaded"
       @error="onError"
     />
 
     <ElDialog v-model="dialogOpen" title="文件预览" width="80vw" destroy-on-close append-to-body>
-      <ArtFileViewer :file="activeFile" :url="activeUrl" height="70vh" />
+      <ArtFileViewer :file="activeFile" :url="activeUrl" :name="activeName" height="70vh" />
     </ElDialog>
 
     <template #notes>
@@ -132,6 +149,10 @@ function onError(message: string) {
 
 .file-demo__file-input {
   display: none;
+}
+
+.file-demo__name {
+  max-width: 380px;
 }
 
 .file-demo__status {

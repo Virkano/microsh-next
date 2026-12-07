@@ -7,14 +7,29 @@ export interface ArtFileViewerProps {
   url?: string
   /** 本地文件或已鉴权下载后封装的 File，优先于 url。 */
   file?: File
+  /** URL 不带扩展名时提供真实文件名，例如 report.docx。 */
+  name?: string
   /** 预览区域高度，数字按像素处理。 */
   height?: number | string
   /** 可覆盖默认主题、工具栏、渲染器等原生选项。 */
   options?: FileViewerOptions
 }
 
+/** JSZip 在主线程解析 DOCX 时使用 setImmediate；必须挂在真实 Window 上，供 qiankun 沙箱外的模块解析。 */
+function ensureDocxScheduler() {
+  if (typeof document === 'undefined') return
+  const nativeWindow = document.defaultView as (Window & {
+    setImmediate?: (callback: (...args: unknown[]) => void, ...args: unknown[]) => number
+    clearImmediate?: (handle: number) => void
+  }) | null
+  if (!nativeWindow || nativeWindow.setImmediate) return
+  nativeWindow.setImmediate = (callback, ...args) => nativeWindow.setTimeout(callback, 0, ...args)
+  nativeWindow.clearImmediate = handle => nativeWindow.clearTimeout(handle)
+}
+
 /** 使用独立入口装配 Office preset，并将上游组件类型限制在包内部。 */
 export const ArtFileViewer: FunctionalComponent<ArtFileViewerProps> = (props, { attrs }) => {
+  ensureDocxScheduler()
   const { class: className, style: customStyle, ...viewerAttrs } = attrs
   const height = typeof props.height === 'number' ? `${props.height}px` : props.height || '560px'
   const shellStyle = {
@@ -36,7 +51,7 @@ export const ArtFileViewer: FunctionalComponent<ArtFileViewerProps> = (props, { 
     ...props.options
   }
   const content = props.file || props.url?.trim()
-    ? h(FileViewer as Component, { ...viewerAttrs, file: props.file, url: props.url, options })
+    ? h(FileViewer as Component, { ...viewerAttrs, file: props.file, url: props.url, name: props.name, options })
     : h('div', {
         style: {
           display: 'grid',
@@ -49,5 +64,5 @@ export const ArtFileViewer: FunctionalComponent<ArtFileViewerProps> = (props, { 
   return h('div', { class: ['art-file-viewer', className], style: [shellStyle, customStyle] }, content)
 }
 
-ArtFileViewer.props = ['url', 'file', 'height', 'options']
+ArtFileViewer.props = ['url', 'file', 'name', 'height', 'options']
 ArtFileViewer.inheritAttrs = false
