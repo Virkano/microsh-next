@@ -18,7 +18,7 @@ export function createWebSocketClient(options: WebSocketClientOptions) {
   let attempts = 0
   let stopped = true
   const queue: Array<string | ArrayBufferLike | Blob | ArrayBufferView> = []
-  const factory = options.createSocket ?? (url => new WebSocket(url))
+  const factory = options.createSocket ?? ((url) => new WebSocket(url))
   const clearTimers = () => {
     if (retryTimer) clearTimeout(retryTimer)
     if (pingTimer) clearInterval(pingTimer)
@@ -41,7 +41,7 @@ export function createWebSocketClient(options: WebSocketClientOptions) {
       }
     }
     socket.onmessage = options.onMessage
-    socket.onerror = event => options.onError?.(event)
+    socket.onerror = (event) => options.onError?.(event)
     socket.onclose = () => {
       if (pingTimer) clearInterval(pingTimer)
       pingTimer = undefined
@@ -64,6 +64,8 @@ export function createWebSocketClient(options: WebSocketClientOptions) {
       socket?.close(1000, 'Application unmounted')
       socket = undefined
     },
-    get readyState(): number { return socket?.readyState ?? WebSocket.CLOSED }
+    get readyState(): number {
+      return socket?.readyState ?? WebSocket.CLOSED
+    }
   }
 }

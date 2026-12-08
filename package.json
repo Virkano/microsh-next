@@ -12,12 +12,15 @@
     "dev:shell": "pnpm build:packages && pnpm --filter @microsh/shell dev",
     "dev:workspace": "pnpm build:packages && pnpm --filter @microsh/workspace dev",
     "typecheck": "pnpm build:packages && pnpm --filter @microsh/shell typecheck && pnpm --filter @microsh/workspace typecheck",
-    "lint": "eslint . && pnpm style:lint",
-    "lint:fix": "eslint . --fix && pnpm style:fix",
+    "lint": "eslint . && pnpm style:lint && pnpm format:check",
+    "lint:fix": "eslint . --fix && pnpm style:fix && pnpm format:write",
     "style:lint": "stylelint \"apps/**/*.{css,scss,vue}\" \"packages/**/*.{css,scss,vue}\"",
     "style:fix": "stylelint \"apps/**/*.{css,scss,vue}\" \"packages/**/*.{css,scss,vue}\" --fix && pnpm style:format",
     "style:format": "node scripts/format-styles.mjs",
-    "build": "pnpm build:packages && pnpm --filter @microsh/workspace build && pnpm --filter @microsh/shell build"
+    "format:check": "prettier --check 'apps/*/src/**/*.{ts,vue,css,scss}' 'apps/*/vite.config.ts' 'packages/*/src/**/*.{ts,vue,css,scss}' 'packages/*/build-types/**/*.ts' 'packages/*/vite.config.ts' 'scripts/*.mjs' 'eslint.config.mjs' 'stylelint.config.mjs' 'uno.config.ts'",
+    "format:write": "prettier --write 'apps/*/src/**/*.{ts,vue,css,scss}' 'apps/*/vite.config.ts' 'packages/*/src/**/*.{ts,vue,css,scss}' 'packages/*/build-types/**/*.ts' 'packages/*/vite.config.ts' 'scripts/*.mjs' 'eslint.config.mjs' 'stylelint.config.mjs' 'uno.config.ts'",
+    "build": "pnpm build:packages && pnpm --filter @microsh/workspace build && pnpm --filter @microsh/shell build && pnpm bundle:check",
+    "bundle:check": "node scripts/check-bundle-budget.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

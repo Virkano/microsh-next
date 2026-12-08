@@ -11,7 +11,10 @@ export interface TableHeightOptions {
 export function useTableHeight(options: TableHeightOptions) {
   const containerHeight = computed(() => {
     const header = options.showTableHeader.value ? (options.tableHeaderHeight.value || 44) + 12 : 0
-    const pagination = options.paginationHeight.value > 0 ? options.paginationHeight.value + options.paginationSpacing.value : 0
+    const pagination =
+      options.paginationHeight.value > 0
+        ? options.paginationHeight.value + options.paginationSpacing.value
+        : 0
     const offset = Math.max(0, header + pagination)
     return { height: offset ? `calc(100% - ${offset}px)` : '100%' }
   })

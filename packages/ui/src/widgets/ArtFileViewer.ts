@@ -1,6 +1,20 @@
 import { h, type Component, type FunctionalComponent } from 'vue'
 import { FileViewer, type FileViewerOptions } from '@file-viewer/vue3'
-import officePreset from '@file-viewer/preset-office'
+import { pdfRenderer } from '@file-viewer/renderer-pdf'
+import { wordRenderer } from '@file-viewer/renderer-word'
+import { spreadsheetRenderer } from '@file-viewer/renderer-spreadsheet'
+import { presentationRenderer } from '@file-viewer/renderer-presentation'
+import { ofdRenderer } from '@file-viewer/renderer-ofd'
+
+// 业务示例使用的五类格式按需装配，避免 Office preset 顺带引入韩文、iWork 和 WordPerfect 引擎。
+// 上游 renderer 使用 HTMLDivElement 泛型，组件选项使用 HTMLElement 泛型；运行时协议一致。
+const officeRenderers = [
+  pdfRenderer,
+  wordRenderer,
+  spreadsheetRenderer,
+  presentationRenderer,
+  ofdRenderer
+] as unknown as NonNullable<FileViewerOptions['renderers']>
 
 export interface ArtFileViewerProps {
   /** 可直接访问的文件地址；鉴权文件建议先获取二进制并传入 file。 */
@@ -18,16 +32,18 @@ export interface ArtFileViewerProps {
 /** JSZip 在主线程解析 DOCX 时使用 setImmediate；必须挂在真实 Window 上，供 qiankun 沙箱外的模块解析。 */
 function ensureDocxScheduler() {
   if (typeof document === 'undefined') return
-  const nativeWindow = document.defaultView as (Window & {
-    setImmediate?: (callback: (...args: unknown[]) => void, ...args: unknown[]) => number
-    clearImmediate?: (handle: number) => void
-  }) | null
+  const nativeWindow = document.defaultView as
+    | (Window & {
+        setImmediate?: (callback: (...args: unknown[]) => void, ...args: unknown[]) => number
+        clearImmediate?: (handle: number) => void
+      })
+    | null
   if (!nativeWindow || nativeWindow.setImmediate) return
   nativeWindow.setImmediate = (callback, ...args) => nativeWindow.setTimeout(callback, 0, ...args)
-  nativeWindow.clearImmediate = handle => nativeWindow.clearTimeout(handle)
+  nativeWindow.clearImmediate = (handle) => nativeWindow.clearTimeout(handle)
 }
 
-/** 使用独立入口装配 Office preset，并将上游组件类型限制在包内部。 */
+/** 使用独立入口装配常用办公格式，并将上游组件类型限制在包内部。 */
 export const ArtFileViewer: FunctionalComponent<ArtFileViewerProps> = (props, { attrs }) => {
   ensureDocxScheduler()
   const { class: className, style: customStyle, ...viewerAttrs } = attrs
@@ -42,7 +58,7 @@ export const ArtFileViewer: FunctionalComponent<ArtFileViewerProps> = (props, { 
     background: 'var(--microsh-surface, #fff)'
   }
   const options: FileViewerOptions = {
-    preset: officePreset,
+    renderers: officeRenderers,
     rendererMode: 'replace',
     theme: 'light',
     locale: 'zh-CN',
@@ -50,18 +66,33 @@ export const ArtFileViewer: FunctionalComponent<ArtFileViewerProps> = (props, { 
     toolbar: { position: 'bottom-right' },
     ...props.options
   }
-  const content = props.file || props.url?.trim()
-    ? h(FileViewer as Component, { ...viewerAttrs, file: props.file, url: props.url, name: props.name, options })
-    : h('div', {
-        style: {
-          display: 'grid',
-          height: '100%',
-          placeItems: 'center',
-          color: 'var(--microsh-muted, #8b95a7)',
-          fontSize: '13px'
-        }
-      }, '请选择文件或提供文件地址')
-  return h('div', { class: ['art-file-viewer', className], style: [shellStyle, customStyle] }, content)
+  const content =
+    props.file || props.url?.trim()
+      ? h(FileViewer as Component, {
+          ...viewerAttrs,
+          file: props.file,
+          url: props.url,
+          name: props.name,
+          options
+        })
+      : h(
+          'div',
+          {
+            style: {
+              display: 'grid',
+              height: '100%',
+              placeItems: 'center',
+              color: 'var(--microsh-muted, #8b95a7)',
+              fontSize: '13px'
+            }
+          },
+          '请选择文件或提供文件地址'
+        )
+  return h(
+    'div',
+    { class: ['art-file-viewer', className], style: [shellStyle, customStyle] },
+    content
+  )
 }
 
 ArtFileViewer.props = ['url', 'file', 'name', 'height', 'options']

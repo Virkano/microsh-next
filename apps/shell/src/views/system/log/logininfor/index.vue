@@ -1,7 +1,117 @@
 <script setup lang="ts">
-import AdminPage from "../../../../admin/shared/AdminPage.vue";
+import { computed, onMounted, reactive } from 'vue'
+import {
+  usePermission,
+  ArtPageCard,
+  ArtSearchBar,
+  ArtTable,
+  ArtTableHeader,
+  ArtButtonTable,
+  ElButton,
+  ElTag
+} from '@microsh/ui'
+import { useCrudTable } from '@/composables/crud/useCrudTable'
+import { useCrudEditor } from '@/composables/crud/useCrudEditor'
+import { logininforModule } from './module'
+import { cleanLogs as cleanCurrentLogs } from '../operlog/useLogActions'
+
+// 页面直接组合通用表格和编辑状态；模块配置与专属操作留在本目录。
+const module = computed(() => logininforModule)
+const { checkPermi } = usePermission()
+const can = (action: string) => checkPermi([`${module.value.permission}:${action}`])
+const context = { module, can }
+const list = useCrudTable(context)
+const editor = useCrudEditor({ ...context, load: list.load, error: list.error })
+onMounted(() => {
+  void editor.loadOptions()
+  void list.load()
+})
+function cleanLogs() {
+  return cleanCurrentLogs(module.value.api, list.load)
+}
+
+const state = reactive({
+  module,
+  ...list,
+  editor,
+  add: editor.add,
+  edit: editor.edit,
+  remove: editor.remove,
+  cleanLogs
+})
 </script>
 
 <template>
-  <AdminPage module-key="logininfor" />
+  <div class="admin-page">
+    <div class="admin-page__content">
+      <ArtSearchBar
+        v-show="state.showSearchBar"
+        v-model="state.searchForm"
+        :items="state.searchItems"
+        :loading="state.loading"
+        :span="6"
+        @search="state.handleSearch"
+        @reset="state.resetSearch"
+      />
+      <ArtPageCard
+        :title="state.module.title"
+        :description="state.module.description"
+        class="art-table-card"
+      >
+        <p v-if="state.error" class="admin-error" role="alert">{{ state.error }}</p>
+        <ArtTableHeader
+          v-model:columns="state.columnChecks"
+          v-model:options="state.tableOptions"
+          v-model:show-search-bar="state.showSearchBar"
+          :storage-key="'admin-list-v3:' + state.activeModuleKey"
+          :loading="state.loading"
+          @refresh="state.load"
+        >
+          <template #left>
+            <ElButton v-hasPermi="[`${state.module.permission}:remove`]" @click="state.cleanLogs">
+              清空日志
+            </ElButton>
+            <ElButton
+              v-if="state.selectedRows.length"
+              v-hasPermi="[`${state.module.permission}:remove`]"
+              type="danger"
+              plain
+              @click="state.bulkRemove"
+            >
+              批量删除 ({{ state.selectedRows.length }})
+            </ElButton>
+          </template>
+        </ArtTableHeader>
+        <ArtTable
+          :data="state.tableRows"
+          :columns="state.columnChecks"
+          :loading="state.loading"
+          :pagination="state.pagination"
+          :row-key="state.module.id"
+          :options="state.tableOptions"
+          @pagination:current-change="state.table.setPage"
+          @pagination:size-change="state.table.setSize"
+          @sort-change="state.handleSort"
+          @selection-change="state.selectedRows = $event"
+        >
+          <template #userName="{ row }">{{ state.textValue(row, 'userName') }}</template>
+          <template #ipaddr="{ row }">{{ state.textValue(row, 'ipaddr') }}</template>
+          <template #msg="{ row }">{{ state.textValue(row, 'msg') }}</template>
+          <template #status="{ row }">
+            <ElTag :type="row.status === '0' ? 'success' : 'danger'" size="small">
+              {{ state.textValue(row, 'status') }}
+            </ElTag>
+          </template>
+          <template #accessTime="{ row }">{{ state.textValue(row, 'accessTime') }}</template>
+          <template #operation="{ row }">
+            <div class="admin-row-actions">
+              <span v-hasPermi="[`${state.module.permission}:remove`]">
+                <ArtButtonTable type="delete" @click="state.remove(row)" />
+              </span>
+            </div>
+          </template>
+        </ArtTable>
+      </ArtPageCard>
+    </div>
+  </div>
 </template>

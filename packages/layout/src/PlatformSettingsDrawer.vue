@@ -11,7 +11,8 @@ const open = defineModel<boolean>('open', { required: true })
 /** 保留原响应式对象，主布局和所有子设置组件会立即得到新默认值。 */
 function reset() {
   const defaults = getSystemSettingsDefaults()
-  for (const section of Object.keys(defaults) as (keyof SystemSettings)[]) Object.assign(settings.value[section], defaults[section])
+  for (const section of Object.keys(defaults) as (keyof SystemSettings)[])
+    Object.assign(settings.value[section], defaults[section])
   ElMessage.success('已恢复默认设置')
 }
 

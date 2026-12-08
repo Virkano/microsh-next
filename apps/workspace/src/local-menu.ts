@@ -68,6 +68,11 @@ export const localMenu: LocalMenuGroup[] = [
         icon: 'ri:magic-line',
         badge: 'Hot'
       },
+      { path: '/components/dictionary', title: '字典', icon: 'ri:book-2-line' },
+      { path: '/components/progress', title: '进度卡片', icon: 'ri:progress-3-line' },
+      { path: '/components/verify', title: '拖拽验证', icon: 'ri:shield-check-line' },
+      { path: '/components/changelog', title: '更新日志', icon: 'ri:history-line' },
+      { path: '/components/chart', title: '图表', icon: 'ri:bar-chart-box-line' },
       { path: '/components/index', title: '组件总览', icon: 'ri:apps-line' }
     ]
   },

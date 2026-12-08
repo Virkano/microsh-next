@@ -28,11 +28,8 @@ async function load(event: Event) {
 }
 </script>
 <template>
-  <span
-    ><input ref="input" hidden type="file" accept=".xlsx,.xls" @change="load" /><ElButton
-      :loading="busy"
-      @click="input?.click()"
-      ><slot>导入 Excel</slot></ElButton
-    ></span
-  >
+  <span>
+    <input ref="input" hidden type="file" accept=".xlsx,.xls" @change="load" />
+    <ElButton :loading="busy" @click="input?.click()"><slot>导入 Excel</slot></ElButton>
+  </span>
 </template>

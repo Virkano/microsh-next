@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { createWebSocketClient } from '@microsh/core/browser'
 import { ElButton, ElInput } from '@microsh/ui'
-import DemoPage from '../../../components/DemoPage.vue'
+import DemoPage from '@/components/DemoPage.vue'
 const url = ref('')
 const validUrl = computed(() => /^wss?:\/\//i.test(url.value.trim()))
 const message = ref('Hello Microsh')
@@ -45,26 +45,22 @@ onBeforeUnmount(disconnect)
     title="Socket 连接"
     description="输入 WebSocket 地址后连接、发送消息并观察事件；示例不自动建立连接。"
     code="const client = createWebSocketClient({ url, onMessage })\nclient.connect()\nclient.send('hello')"
-    ><div class="demo-panel">
+  >
+    <div class="demo-panel">
       <div class="demo-row">
-        <ElInput v-model="url" style="max-width: 400px" placeholder="wss://..." /><ElButton
-          type="primary"
-          :disabled="!validUrl"
-          @click="connect"
-          >连接</ElButton
-        ><ElButton @click="disconnect">断开</ElButton><span class="demo-muted">{{ state }}</span>
+        <ElInput v-model="url" style="max-width: 400px" placeholder="wss://..." />
+        <ElButton type="primary" :disabled="!validUrl" @click="connect">连接</ElButton>
+        <ElButton @click="disconnect">断开</ElButton>
+        <span class="demo-muted">{{ state }}</span>
       </div>
       <div class="demo-row" style="margin-top: 14px">
-        <ElInput v-model="message" style="max-width: 400px" placeholder="消息内容" /><ElButton
-          :disabled="state !== '已连接'"
-          @click="send"
-          >发送</ElButton
-        >
+        <ElInput v-model="message" style="max-width: 400px" placeholder="消息内容" />
+        <ElButton :disabled="state !== '已连接'" @click="send">发送</ElButton>
       </div>
       <div class="demo-socket-log">
         <div v-for="(entry, index) in log" :key="index">{{ entry }}</div>
         <span v-if="!log.length" class="demo-muted">等待连接和消息…</span>
       </div>
-    </div></DemoPage
-  >
+    </div>
+  </DemoPage>
 </template>

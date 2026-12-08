@@ -161,20 +161,26 @@
 }
 
 .art-search-bar__expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 4px;
   border: 0;
   background: transparent;
   color: var(--theme-color);
   font-size: 13px;
+  line-height: 1;
   cursor: pointer;
   white-space: nowrap;
-  padding: 5px;
 }
 
-.art-search-bar__expand span {
-  display: inline-block;
-  margin-left: 5px;
-  font-size: 17px;
-  line-height: 10px;
+.art-search-bar__expand-icon {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
 }
 
 .art-table-card {

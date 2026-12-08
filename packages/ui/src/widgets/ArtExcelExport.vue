@@ -32,7 +32,7 @@ async function download() {
 }
 </script>
 <template>
-  <ElButton type="primary" :loading="busy" :disabled="!rows.length" @click="download"
-    ><slot>导出 Excel</slot></ElButton
-  >
+  <ElButton type="primary" :loading="busy" :disabled="!rows.length" @click="download">
+    <slot>导出 Excel</slot>
+  </ElButton>
 </template>

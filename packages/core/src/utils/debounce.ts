@@ -1,9 +1,15 @@
 /** 异步防抖：同一轮调用共享最终结果，取消时明确拒绝等待者。 */
 export class DebounceCancelledError extends Error {
-  constructor() { super('防抖任务已取消'); this.name = 'DebounceCancelledError' }
+  constructor() {
+    super('防抖任务已取消')
+    this.name = 'DebounceCancelledError'
+  }
 }
 
-export function createSmartDebounce<Args extends unknown[], Result>(fn: (...args: Args) => Promise<Result> | Result, delay: number) {
+export function createSmartDebounce<Args extends unknown[], Result>(
+  fn: (...args: Args) => Promise<Result> | Result,
+  delay: number
+) {
   let timer: ReturnType<typeof setTimeout> | undefined
   let args: Args | undefined
   let pending: Array<{ resolve: (value: Result) => void; reject: (error: unknown) => void }> = []
@@ -17,10 +23,10 @@ export function createSmartDebounce<Args extends unknown[], Result>(fn: (...args
     pending = []
     try {
       const result = await fn(...currentArgs)
-      awaiting.forEach(waiter => waiter.resolve(result))
+      awaiting.forEach((waiter) => waiter.resolve(result))
       return result
     } catch (error) {
-      awaiting.forEach(waiter => waiter.reject(error))
+      awaiting.forEach((waiter) => waiter.reject(error))
       throw error
     }
   }
@@ -28,14 +34,19 @@ export function createSmartDebounce<Args extends unknown[], Result>(fn: (...args
     args = nextArgs
     if (timer) clearTimeout(timer)
     const promise = new Promise<Result>((resolve, reject) => pending.push({ resolve, reject }))
-    timer = setTimeout(() => { void run().catch(() => {}) }, Math.max(0, delay))
+    timer = setTimeout(
+      () => {
+        void run().catch(() => {})
+      },
+      Math.max(0, delay)
+    )
     return promise
   }
   debounced.cancel = () => {
     if (timer) clearTimeout(timer)
     timer = undefined
     args = undefined
-    pending.forEach(waiter => waiter.reject(new DebounceCancelledError()))
+    pending.forEach((waiter) => waiter.reject(new DebounceCancelledError()))
     pending = []
   }
   debounced.flush = run

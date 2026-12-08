@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ArtTable, ElSwitch } from '@microsh/ui'
-import { employees, employeeColumns } from '../../../examples/demo-data'
-import DemoPage from '../../../components/DemoPage.vue'
+import { employees, employeeColumns } from '@/examples/demo-data'
+import DemoPage from '@/components/DemoPage.vue'
 const page = ref(1)
 const size = ref(5)
 const stripe = ref(true)
@@ -23,8 +23,10 @@ const rows = computed(
     title="基础表格"
     description="数据列、状态插槽、分页和斑马纹配置。"
     code="<ArtTable :data='rows' :columns='columns' :pagination='{ current: page, size, total }' />"
-    ><div class="demo-row" style="margin-bottom: 14px">
-      <ElSwitch v-model="stripe" /><span class="demo-muted">斑马纹</span>
+  >
+    <div class="demo-row" style="margin-bottom: 14px">
+      <ElSwitch v-model="stripe" />
+      <span class="demo-muted">斑马纹</span>
     </div>
     <ArtTable
       :data="rows"
@@ -38,11 +40,10 @@ const rows = computed(
       :pagination="{ current: page, size, total: employees.length }"
       @pagination:current-change="page = $event"
       @pagination:size-change="changeSize"
-      ><template #status="{ value }"
-        ><span :class="value === '在职' ? 'demo-status--ok' : 'demo-status--off'">{{
-          value
-        }}</span></template
-      ></ArtTable
-    ></DemoPage
-  >
+    >
+      <template #status="{ value }">
+        <span :class="value === '在职' ? 'demo-status--ok' : 'demo-status--off'">{{ value }}</span>
+      </template>
+    </ArtTable>
+  </DemoPage>
 </template>

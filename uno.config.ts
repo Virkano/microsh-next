@@ -15,7 +15,8 @@ export default defineConfig({
   shortcuts: {
     'micro-flex-center': 'flex items-center justify-center',
     'micro-page': 'mx-auto w-full max-w-[var(--microsh-page-width)]',
-    'micro-panel': 'border border-[var(--microsh-border)] rounded-[var(--microsh-card-radius)] bg-surface',
+    'micro-panel':
+      'border border-[var(--microsh-border)] rounded-[var(--microsh-card-radius)] bg-surface',
     'micro-page-gap': 'flex flex-col gap-4',
     'micro-muted': 'text-muted text-sm'
   }

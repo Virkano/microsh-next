@@ -1,18 +1,49 @@
 /** art-pro 的 ECharts 注册清单独立成子路径，只有使用图表的应用会加载它。 */
 import * as echarts from 'echarts/core'
-import { BarChart, CandlestickChart, LineChart, MapChart, PieChart, RadarChart, ScatterChart } from 'echarts/charts'
 import {
-  BrushComponent, DataZoomComponent, GeoComponent, GridComponent, LegendComponent,
-  MarkLineComponent, MarkPointComponent, TitleComponent, ToolboxComponent, TooltipComponent,
+  BarChart,
+  CandlestickChart,
+  LineChart,
+  MapChart,
+  PieChart,
+  RadarChart,
+  ScatterChart
+} from 'echarts/charts'
+import {
+  BrushComponent,
+  DataZoomComponent,
+  GeoComponent,
+  GridComponent,
+  LegendComponent,
+  MarkLineComponent,
+  MarkPointComponent,
+  TitleComponent,
+  ToolboxComponent,
+  TooltipComponent,
   VisualMapComponent
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 
 echarts.use([
-  BarChart, CandlestickChart, LineChart, MapChart, PieChart, RadarChart, ScatterChart,
-  BrushComponent, DataZoomComponent, GeoComponent, GridComponent, LegendComponent,
-  MarkLineComponent, MarkPointComponent, TitleComponent, ToolboxComponent, TooltipComponent,
-  VisualMapComponent, CanvasRenderer
+  BarChart,
+  CandlestickChart,
+  LineChart,
+  MapChart,
+  PieChart,
+  RadarChart,
+  ScatterChart,
+  BrushComponent,
+  DataZoomComponent,
+  GeoComponent,
+  GridComponent,
+  LegendComponent,
+  MarkLineComponent,
+  MarkPointComponent,
+  TitleComponent,
+  ToolboxComponent,
+  TooltipComponent,
+  VisualMapComponent,
+  CanvasRenderer
 ])
 
 export { echarts }

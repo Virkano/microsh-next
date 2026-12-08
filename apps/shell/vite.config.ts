@@ -17,12 +17,50 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [UnoCSS({ configFile: fileURLToPath(new URL('../../uno.config.ts', import.meta.url)) }), vue()],
+    plugins: [
+      UnoCSS({ configFile: fileURLToPath(new URL('../../uno.config.ts', import.meta.url)) }),
+      vue()
+    ],
+    resolve: {
+      alias: [{ find: /^@\//, replacement: fileURLToPath(new URL('./src/', import.meta.url)) }]
+    },
+    build: {
+      rolldownOptions: {
+        output: {
+          // 依赖版本稳定时让浏览器复用缓存；业务入口与框架、组件库分开更新。
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-vue',
+                test: /[\\/]node_modules[\\/](?:vue|@vue|vue-router|pinia)[\\/]/,
+                priority: 30
+              },
+              {
+                name: 'vendor-element-plus',
+                test: /[\\/]node_modules[\\/](?:element-plus|@element-plus)[\\/]/,
+                priority: 20
+              },
+              {
+                name: 'vendor-qiankun',
+                test: /[\\/]node_modules[\\/](?:qiankun|@qiankunjs|single-spa)[\\/]/,
+                priority: 10
+              }
+            ]
+          }
+        }
+      }
+    },
     server: {
       port: 3000,
       strictPort: true,
       proxy: apiTarget
-        ? { '/api': { target: apiTarget, changeOrigin: true, rewrite: path => path.replace(/^\/api/, '') } }
+        ? {
+            '/api': {
+              target: apiTarget,
+              changeOrigin: true,
+              rewrite: (path) => path.replace(/^\/api/, '')
+            }
+          }
         : undefined
     },
     preview: { port: 4000, strictPort: true }

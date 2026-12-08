@@ -18,9 +18,9 @@ const showCode = ref(false)
   <section class="demo-page">
     <header class="demo-page__head">
       <div>
-        <span class="demo-page__eyebrow">{{
-          importName ? '组件中心 / COMPONENT' : '功能示例 / EXAMPLE'
-        }}</span>
+        <span class="demo-page__eyebrow">
+          {{ importName ? '组件中心 / COMPONENT' : '功能示例 / EXAMPLE' }}
+        </span>
         <h2>{{ title }}</h2>
         <p>{{ description }}</p>
       </div>
@@ -31,12 +31,14 @@ const showCode = ref(false)
         :aria-expanded="showCode"
         @click="showCode = !showCode"
       >
-        <ArtIcon name="ri:code-s-slash-line" />{{ showCode ? '收起用法' : '查看用法' }}
+        <ArtIcon name="ri:code-s-slash-line" />
+        {{ showCode ? '收起用法' : '查看用法' }}
       </button>
     </header>
     <div class="demo-page__canvas"><slot /></div>
     <div v-if="importName" class="demo-page__package">
-      <span>来源</span><code>import { {{ importName }} } from '{{ importFrom }}'</code>
+      <span>来源</span>
+      <code>import { {{ importName }} } from '{{ importFrom }}'</code>
     </div>
     <pre v-if="code && showCode" class="demo-page__code"><code>{{ code }}</code></pre>
     <div v-if="$slots.notes" class="demo-page__notes">

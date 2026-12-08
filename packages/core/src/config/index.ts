@@ -10,16 +10,33 @@ export const defaultPlatformConfig = {
 
 /** 面板选项与默认值放在同一包，主应用和布局包不各维护一份枚举。 */
 export const systemSettingOptions = {
-  themes: [{ value: 'light', label: '浅色' }, { value: 'dark', label: '深色' }, { value: 'system', label: '跟随系统' }],
+  themes: [
+    { value: 'light', label: '浅色' },
+    { value: 'dark', label: '深色' },
+    { value: 'system', label: '跟随系统' }
+  ],
   menuLayouts: [
     { value: 'vertical', label: '左侧菜单', icon: 'ri:layout-left-line' },
     { value: 'horizontal', label: '顶部菜单', icon: 'ri:layout-top-line' },
     { value: 'mixed', label: '混合菜单', icon: 'ri:layout-2-line' },
     { value: 'dual', label: '双栏菜单', icon: 'ri:layout-column-line' }
   ],
-  menuThemes: [{ value: 'design', label: '设计风格' }, { value: 'light', label: '浅色' }, { value: 'dark', label: '深色' }],
-  tabStyles: [{ value: 'default', label: '默认' }, { value: 'card', label: '卡片' }, { value: 'underline', label: '下划线' }],
-  transitions: [{ value: 'none', label: '无' }, { value: 'fade', label: '淡入' }, { value: 'slide-left', label: '左滑' }, { value: 'slide-bottom', label: '上浮' }],
+  menuThemes: [
+    { value: 'design', label: '设计风格' },
+    { value: 'light', label: '浅色' },
+    { value: 'dark', label: '深色' }
+  ],
+  tabStyles: [
+    { value: 'default', label: '默认' },
+    { value: 'card', label: '卡片' },
+    { value: 'underline', label: '下划线' }
+  ],
+  transitions: [
+    { value: 'none', label: '无' },
+    { value: 'fade', label: '淡入' },
+    { value: 'slide-left', label: '左滑' },
+    { value: 'slide-bottom', label: '上浮' }
+  ],
   radii: [0, 4, 8, 12, 16]
 } as const
 
@@ -80,12 +97,44 @@ export const defaultSystemSettings = {
 } as const
 
 export interface SystemSettings {
-  menu: { layout: 'vertical' | 'horizontal' | 'mixed' | 'dual'; theme: 'design' | 'light' | 'dark'; width: number; collapsed: boolean; uniqueOpened: boolean; showItemIcons: boolean }
+  menu: {
+    layout: 'vertical' | 'horizontal' | 'mixed' | 'dual'
+    theme: 'design' | 'light' | 'dark'
+    width: number
+    collapsed: boolean
+    uniqueOpened: boolean
+    showItemIcons: boolean
+  }
   theme: { mode: 'light' | 'dark' | 'system'; color: string; colors: readonly string[] }
-  display: { showMenuButton: boolean; showTabs: boolean; showBreadcrumb: boolean; showMenuSearch: boolean; showListSearch: boolean; showRefresh: boolean; showQuickAccess: boolean; showFullscreen: boolean; showNotifications: boolean }
+  display: {
+    showMenuButton: boolean
+    showTabs: boolean
+    showBreadcrumb: boolean
+    showMenuSearch: boolean
+    showListSearch: boolean
+    showRefresh: boolean
+    showQuickAccess: boolean
+    showFullscreen: boolean
+    showNotifications: boolean
+  }
   features: { persistTabs: boolean; showProgress: boolean; colorWeak: boolean; watermark: boolean }
-  style: { boxMode: 'border-mode' | 'shadow-mode'; contentWidth: 'fluid' | 'contained'; tabStyle: 'default' | 'card' | 'underline'; pageTransition: 'none' | 'fade' | 'slide-left' | 'slide-bottom'; radius: number }
-  table: { pageSize: number; pageSizes: readonly number[]; size: 'small' | 'default' | 'large'; stripe: boolean; border: boolean; headerBackground: boolean; paginationAlign: 'left' | 'center' | 'right'; emptyText: string }
+  style: {
+    boxMode: 'border-mode' | 'shadow-mode'
+    contentWidth: 'fluid' | 'contained'
+    tabStyle: 'default' | 'card' | 'underline'
+    pageTransition: 'none' | 'fade' | 'slide-left' | 'slide-bottom'
+    radius: number
+  }
+  table: {
+    pageSize: number
+    pageSizes: readonly number[]
+    size: 'small' | 'default' | 'large'
+    stripe: boolean
+    border: boolean
+    headerBackground: boolean
+    paginationAlign: 'left' | 'center' | 'right'
+    emptyText: string
+  }
   search: { span: number; labelWidth: string; showExpand: boolean; defaultExpanded: boolean }
 }
 
@@ -96,7 +145,10 @@ export function getSystemSettingsDefaults(): SystemSettings {
     display: { ...defaultSystemSettings.display },
     features: { ...defaultSystemSettings.features },
     style: { ...defaultSystemSettings.style },
-    table: { ...defaultSystemSettings.table, pageSizes: [...defaultSystemSettings.table.pageSizes] },
+    table: {
+      ...defaultSystemSettings.table,
+      pageSizes: [...defaultSystemSettings.table.pageSizes]
+    },
     search: { ...defaultSystemSettings.search }
   }
 }
@@ -114,23 +166,38 @@ export function mergeSystemSettings(saved: unknown): SystemSettings {
       if (!(key in defaults)) continue
       const expected = defaults[key]
       if (Array.isArray(expected)) continue
-      if (typeof value === typeof expected && (typeof value !== 'number' || Number.isFinite(value))) defaults[key] = value
+      if (typeof value === typeof expected && (typeof value !== 'number' || Number.isFinite(value)))
+        defaults[key] = value
     }
   }
-  if (result.menu.width < 180 || result.menu.width > 320) result.menu.width = defaultSystemSettings.menu.width
-  if (!systemSettingOptions.menuLayouts.some(item => item.value === result.menu.layout)) result.menu.layout = defaultSystemSettings.menu.layout
-  if (!systemSettingOptions.menuThemes.some(item => item.value === result.menu.theme)) result.menu.theme = defaultSystemSettings.menu.theme
-  if (!['light', 'dark', 'system'].includes(result.theme.mode)) result.theme.mode = defaultSystemSettings.theme.mode
-  if (!/^#[0-9a-f]{6}$/i.test(result.theme.color)) result.theme.color = defaultSystemSettings.theme.color
-  if (!['border-mode', 'shadow-mode'].includes(result.style.boxMode)) result.style.boxMode = defaultSystemSettings.style.boxMode
-  if (!['fluid', 'contained'].includes(result.style.contentWidth)) result.style.contentWidth = defaultSystemSettings.style.contentWidth
-  if (!systemSettingOptions.tabStyles.some(item => item.value === result.style.tabStyle)) result.style.tabStyle = defaultSystemSettings.style.tabStyle
-  if (!systemSettingOptions.transitions.some(item => item.value === result.style.pageTransition)) result.style.pageTransition = defaultSystemSettings.style.pageTransition
-  if (result.style.radius < 0 || result.style.radius > 20) result.style.radius = defaultSystemSettings.style.radius
-  if (result.table.pageSize < 1 || result.table.pageSize > 500) result.table.pageSize = defaultSystemSettings.table.pageSize
-  if (!['small', 'default', 'large'].includes(result.table.size)) result.table.size = defaultSystemSettings.table.size
-  if (!['left', 'center', 'right'].includes(result.table.paginationAlign)) result.table.paginationAlign = defaultSystemSettings.table.paginationAlign
-  if (result.search.span < 1 || result.search.span > 24) result.search.span = defaultSystemSettings.search.span
+  if (result.menu.width < 180 || result.menu.width > 320)
+    result.menu.width = defaultSystemSettings.menu.width
+  if (!systemSettingOptions.menuLayouts.some((item) => item.value === result.menu.layout))
+    result.menu.layout = defaultSystemSettings.menu.layout
+  if (!systemSettingOptions.menuThemes.some((item) => item.value === result.menu.theme))
+    result.menu.theme = defaultSystemSettings.menu.theme
+  if (!['light', 'dark', 'system'].includes(result.theme.mode))
+    result.theme.mode = defaultSystemSettings.theme.mode
+  if (!/^#[0-9a-f]{6}$/i.test(result.theme.color))
+    result.theme.color = defaultSystemSettings.theme.color
+  if (!['border-mode', 'shadow-mode'].includes(result.style.boxMode))
+    result.style.boxMode = defaultSystemSettings.style.boxMode
+  if (!['fluid', 'contained'].includes(result.style.contentWidth))
+    result.style.contentWidth = defaultSystemSettings.style.contentWidth
+  if (!systemSettingOptions.tabStyles.some((item) => item.value === result.style.tabStyle))
+    result.style.tabStyle = defaultSystemSettings.style.tabStyle
+  if (!systemSettingOptions.transitions.some((item) => item.value === result.style.pageTransition))
+    result.style.pageTransition = defaultSystemSettings.style.pageTransition
+  if (result.style.radius < 0 || result.style.radius > 20)
+    result.style.radius = defaultSystemSettings.style.radius
+  if (result.table.pageSize < 1 || result.table.pageSize > 500)
+    result.table.pageSize = defaultSystemSettings.table.pageSize
+  if (!['small', 'default', 'large'].includes(result.table.size))
+    result.table.size = defaultSystemSettings.table.size
+  if (!['left', 'center', 'right'].includes(result.table.paginationAlign))
+    result.table.paginationAlign = defaultSystemSettings.table.paginationAlign
+  if (result.search.span < 1 || result.search.span > 24)
+    result.search.span = defaultSystemSettings.search.span
   return result
 }
 
@@ -148,11 +215,17 @@ export function readSystemSettings(storage: Pick<Storage, 'getItem'>): SystemSet
         style: { boxMode: legacy.boxMode, contentWidth: legacy.contentWidth }
       })
     }
-    if (storage.getItem('microsh-theme') === 'dark') return mergeSystemSettings({ theme: { mode: 'dark' } })
-  } catch { /* 存储内容无效时使用默认设置 */ }
+    if (storage.getItem('microsh-theme') === 'dark')
+      return mergeSystemSettings({ theme: { mode: 'dark' } })
+  } catch {
+    /* 存储内容无效时使用默认设置 */
+  }
   return getSystemSettingsDefaults()
 }
 
-export function writeSystemSettings(storage: Pick<Storage, 'setItem'>, value: SystemSettings): void {
+export function writeSystemSettings(
+  storage: Pick<Storage, 'setItem'>,
+  value: SystemSettings
+): void {
   storage.setItem(SYSTEM_SETTINGS_KEY, JSON.stringify(value))
 }

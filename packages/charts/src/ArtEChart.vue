@@ -2,9 +2,14 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { echarts, observeChartResize, type EChartsOption } from './echarts'
 
-const props = withDefaults(defineProps<{ option: EChartsOption; height?: string; theme?: string }>(), { height: '300px' })
+const props = withDefaults(
+  defineProps<{ option: EChartsOption; height?: string; theme?: string }>(),
+  { height: '300px' }
+)
 const container = ref<HTMLElement | null>(null)
-let chart: { setOption(option: EChartsOption, replace?: boolean): void; resize(): void; dispose(): void } | undefined
+let chart:
+  | { setOption(option: EChartsOption, replace?: boolean): void; resize(): void; dispose(): void }
+  | undefined
 let stopResize = () => {}
 let disposed = false
 
@@ -15,8 +20,18 @@ onMounted(() => {
   chart.setOption(props.option)
   stopResize = observeChartResize(chart, container.value)
 })
-watch(() => props.option, option => chart?.setOption(option, true), { deep: true })
-onBeforeUnmount(() => { disposed = true; stopResize(); chart?.dispose() })
+watch(
+  () => props.option,
+  (option) => chart?.setOption(option, true),
+  { deep: true }
+)
+onBeforeUnmount(() => {
+  disposed = true
+  stopResize()
+  chart?.dispose()
+})
 </script>
 
-<template><div ref="container" class="art-echart" :style="{ height }" role="img" aria-label="数据图表" /></template>
+<template>
+  <div ref="container" class="art-echart" :style="{ height }" role="img" aria-label="数据图表" />
+</template>

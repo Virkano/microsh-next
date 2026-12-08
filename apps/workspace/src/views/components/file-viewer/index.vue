@@ -2,7 +2,7 @@
 import { ref, shallowRef } from 'vue'
 import { ArtIcon, ElButton, ElDialog, ElInput } from '@microsh/ui'
 import { ArtFileViewer, type FileViewerLifecycleContext } from '@microsh/ui/file-viewer'
-import DemoPage from '../../../components/DemoPage.vue'
+import DemoPage from '@/components/DemoPage.vue'
 
 // 子应用挂载到其他端口的主应用时，示例文件仍从子应用自身的域名读取。
 const assetBase = new URL(import.meta.env.BASE_URL, import.meta.url)
@@ -100,7 +100,10 @@ function onError(message: string) {
           aria-label="选择本地文件"
           @change="chooseFile"
         />
-        <ElButton @click="fileInput?.click()"><ArtIcon name="ri:upload-2-line" />选择本地文件</ElButton>
+        <ElButton @click="fileInput?.click()">
+          <ArtIcon name="ri:upload-2-line" />
+          选择本地文件
+        </ElButton>
         <ElButton @click="loadSample(samplePdfUrl, 'PDF 示例')">PDF 示例</ElButton>
         <ElButton @click="loadSample(sampleWordUrl, 'Word 示例')">Word 示例</ElButton>
         <ElButton @click="dialogOpen = true">弹窗预览</ElButton>
@@ -123,7 +126,8 @@ function onError(message: string) {
     </ElDialog>
 
     <template #notes>
-      带登录鉴权的文件应先由业务接口下载，再封装成保留扩展名的 File 传入；跨域 URL 需要文件服务器允许浏览器访问。
+      带登录鉴权的文件应先由业务接口下载，再封装成保留扩展名的 File 传入；跨域 URL
+      需要文件服务器允许浏览器访问。
     </template>
   </DemoPage>
 </template>

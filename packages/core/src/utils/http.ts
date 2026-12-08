@@ -22,7 +22,9 @@ export class HttpError extends Error {
   }
 }
 
-export function isHttpError(error: unknown): error is HttpError { return error instanceof HttpError }
+export function isHttpError(error: unknown): error is HttpError {
+  return error instanceof HttpError
+}
 
 export function normalizeHttpError(error: unknown, fallback = '请求失败'): HttpError {
   if (isHttpError(error)) return error
@@ -34,7 +36,8 @@ export function normalizeHttpError(error: unknown, fallback = '请求失败'): H
     const message = String(body?.msg ?? body?.message ?? value.message ?? fallback)
     return new HttpError(message, {
       status: typeof response?.status === 'number' ? response.status : undefined,
-      code: typeof body?.code === 'number' || typeof body?.code === 'string' ? body.code : undefined,
+      code:
+        typeof body?.code === 'number' || typeof body?.code === 'string' ? body.code : undefined,
       data: body?.data,
       url: typeof config?.url === 'string' ? config.url : undefined,
       method: typeof config?.method === 'string' ? config.method : undefined

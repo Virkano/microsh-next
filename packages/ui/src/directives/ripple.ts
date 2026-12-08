@@ -1,7 +1,10 @@
 import type { Directive } from 'vue'
 import { defaultPlatformConfig } from '@microsh/core'
 
-interface RippleState { originalPosition: string; listener: (event: PointerEvent) => void }
+interface RippleState {
+  originalPosition: string
+  listener: (event: PointerEvent) => void
+}
 const states = new WeakMap<HTMLElement, RippleState>()
 
 /** 涟漪只影响绑定元素，卸载时移除事件与临时节点。 */
@@ -29,7 +32,7 @@ export const vRipple: Directive<HTMLElement> = {
     if (!state) return
     el.removeEventListener('pointerdown', state.listener)
     el.style.position = state.originalPosition
-    el.querySelectorAll('.art-ripple-wave').forEach(wave => wave.remove())
+    el.querySelectorAll('.art-ripple-wave').forEach((wave) => wave.remove())
     states.delete(el)
   }
 }

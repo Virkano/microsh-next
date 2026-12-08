@@ -2,15 +2,69 @@ import './art.css'
 import './widgets/widgets.css'
 
 export {
-  ElAlert, ElAvatar, ElBadge, ElBreadcrumb, ElBreadcrumbItem, ElButton, ElCard, ElCol, ElDescriptions,
-  ElDescriptionsItem, ElDivider, ElDropdown, ElDropdownItem, ElDropdownMenu,
-  ElDialog, ElDrawer, ElEmpty, ElForm, ElFormItem, ElIcon, ElInput, ElInputNumber, ElLoading, ElMenu, ElMenuItem,
-  ElPagination, ElRow, ElScrollbar, ElSkeleton, ElSpace, ElSubMenu,
-  ElTable, ElTableColumn, ElTag, ElTooltip, ElSelect, ElOption, ElTree, ElTreeSelect, ElCheckbox, ElSwitch,
-  ElTabs, ElTabPane, ElRadio, ElRadioGroup,
-  ElMessage, ElMessageBox
+  ElAlert,
+  ElAvatar,
+  ElBadge,
+  ElBreadcrumb,
+  ElBreadcrumbItem,
+  ElButton,
+  ElCard,
+  ElCol,
+  ElDescriptions,
+  ElDescriptionsItem,
+  ElDivider,
+  ElDropdown,
+  ElDropdownItem,
+  ElDropdownMenu,
+  ElDialog,
+  ElDrawer,
+  ElEmpty,
+  ElForm,
+  ElFormItem,
+  ElIcon,
+  ElInput,
+  ElInputNumber,
+  ElLoading,
+  ElMenu,
+  ElMenuItem,
+  ElPagination,
+  ElRow,
+  ElScrollbar,
+  ElSkeleton,
+  ElSpace,
+  ElSubMenu,
+  ElTable,
+  ElTableColumn,
+  ElTag,
+  ElTooltip,
+  ElSelect,
+  ElOption,
+  ElTree,
+  ElTreeSelect,
+  ElCheckbox,
+  ElSwitch,
+  ElTabs,
+  ElTabPane,
+  ElRadio,
+  ElRadioGroup,
+  ElMessage,
+  ElMessageBox
 } from 'element-plus'
-export { ArrowDown, ArrowRight, Close, Expand, Fold, House, Menu, Moon, Refresh, Search, Setting, Sunny, UserFilled } from '@element-plus/icons-vue'
+export {
+  ArrowDown,
+  ArrowRight,
+  Close,
+  Expand,
+  Fold,
+  House,
+  Menu,
+  Moon,
+  Refresh,
+  Search,
+  Setting,
+  Sunny,
+  UserFilled
+} from '@element-plus/icons-vue'
 export { default as ArtPageCard } from './components/ArtPageCard.vue'
 export { default as ArtIconButton } from './components/ArtIconButton.vue'
 export { default as ArtStatCard } from './components/ArtStatCard.vue'
@@ -23,6 +77,9 @@ export { default as ArtButtonMore } from './components/ArtButtonMore.vue'
 export { default as ArtIcon } from './components/ArtIcon.vue'
 export { default as ArtIconPicker } from './components/ArtIconPicker.vue'
 export { default as ArtTreePanel } from './components/ArtTreePanel.vue'
+export { default as ArtDictSelect } from './components/ArtDictSelect.vue'
+export { default as ArtDictTag } from './components/ArtDictTag.vue'
+export type { ArtDictOption } from './components/ArtDictSelect.vue'
 export type { ArtMoreAction } from './components/ArtButtonMore.vue'
 export { useArtTable } from './composables/useArtTable'
 export { useTableHeight } from './composables/useTableHeight'
@@ -42,8 +99,15 @@ export { default as ArtBackToTop } from './widgets/ArtBackToTop.vue'
 export { default as ArtImageCrop } from './widgets/ArtImageCrop.vue'
 export { default as ArtCelebration } from './widgets/ArtCelebration.vue'
 export { default as ArtSortableList } from './widgets/ArtSortableList.vue'
-export { createAccessDirectives, installUiDirectives, vHighlight, vRipple } from './directives'
+export {
+  createAccessDirectives,
+  createPermissionChecker,
+  usePermission,
+  installUiDirectives,
+  vHighlight,
+  vRipple
+} from './directives'
 export type { DirectiveAccess } from './directives'
-export type { ArtTableColumn, ArtPagination, ArtTableOptions } from './components/ArtTable.vue'
+export type { ArtTableColumn, ArtPagination, ArtTableOptions } from './components/ArtTable.types'
 export type { ArtSearchItem } from './components/ArtSearchBar.vue'
 export type { ArtTableResult, ArtTableRequest, UseArtTableOptions } from './composables/useArtTable'

@@ -1,7 +1,7 @@
 /** 仓库内的 CSS、SCSS 和 Vue 样式块共用一套检查规则。 */
 export default {
   extends: ['stylelint-config-standard'],
-  ignoreFiles: ['**/node_modules/**', '**/dist/**'],
+  ignoreFiles: ['**/node_modules/**', '**/dist/**', 'apps/*/public/vendor/**'],
   overrides: [
     { files: ['**/*.scss'], customSyntax: 'postcss-scss' },
     { files: ['**/*.vue'], customSyntax: 'postcss-html' }

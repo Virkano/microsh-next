@@ -8,8 +8,8 @@ import {
   type ArtTableColumn,
   type ArtTableOptions
 } from '@microsh/ui'
-import { employees, employeeColumns } from '../../../examples/demo-data'
-import DemoPage from '../../../components/DemoPage.vue'
+import { employees, employeeColumns } from '@/examples/demo-data'
+import DemoPage from '@/components/DemoPage.vue'
 const query = ref<Record<string, unknown>>({})
 const filters = ref<Record<string, unknown>>({})
 const showSearch = ref(true)
@@ -55,7 +55,8 @@ function changeSize(value: number) {
     title="高级表格"
     description="搜索、列配置、密度、外观、多选和分页组合使用。"
     code="<ArtSearchBar v-model='query' :items='fields' />\n<ArtTableHeader v-model:columns='columns' v-model:options='options' />\n<ArtTable :data='rows' :columns='columns' :options='options' />"
-    ><ArtSearchBar
+  >
+    <ArtSearchBar
       v-show="showSearch"
       v-model="query"
       :items="[
@@ -73,7 +74,8 @@ function changeSize(value: number) {
       ]"
       :show-expand="false"
       @search="search"
-      @reset="reset" />
+      @reset="reset"
+    />
     <div class="art-table-card demo-table-wrap">
       <ArtTableHeader
         v-model:columns="columns"
@@ -81,10 +83,12 @@ function changeSize(value: number) {
         v-model:show-search-bar="showSearch"
         storage-key="workspace-advanced-example"
         @refresh="page = 1"
-        ><template #left
-          ><ElTag effect="plain">已选 {{ selected }} 行</ElTag></template
-        ></ArtTableHeader
-      ><ArtTable
+      >
+        <template #left>
+          <ElTag effect="plain">已选 {{ selected }} 行</ElTag>
+        </template>
+      </ArtTableHeader>
+      <ArtTable
         :data="rows"
         :columns="columns"
         :options="options"
@@ -92,6 +96,7 @@ function changeSize(value: number) {
         @selection-change="selected = $event.length"
         @pagination:current-change="page = $event"
         @pagination:size-change="changeSize"
-      /></div
-  ></DemoPage>
+      />
+    </div>
+  </DemoPage>
 </template>

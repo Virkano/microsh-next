@@ -9,8 +9,18 @@ const buttons = new WeakMap<HTMLElement, HTMLButtonElement>()
 async function highlight(el: HTMLElement, rawLanguage: string) {
   const code = originals.get(el) ?? el.textContent ?? ''
   originals.set(el, code)
-  const language: Language = supported.includes(rawLanguage) ? rawLanguage as Language : 'typescript'
-  const [{ default: highlighter }, { default: typescript }, { default: javascript }, { default: json }, { default: css }, { default: xml }, { default: bash }] = await Promise.all([
+  const language: Language = supported.includes(rawLanguage)
+    ? (rawLanguage as Language)
+    : 'typescript'
+  const [
+    { default: highlighter },
+    { default: typescript },
+    { default: javascript },
+    { default: json },
+    { default: css },
+    { default: xml },
+    { default: bash }
+  ] = await Promise.all([
     import('highlight.js/lib/core'),
     import('highlight.js/lib/languages/typescript'),
     import('highlight.js/lib/languages/javascript'),
@@ -44,7 +54,9 @@ export const vHighlight: Directive<HTMLElement, string> = {
       button.addEventListener('click', async () => {
         await navigator.clipboard.writeText(originals.get(el) ?? '')
         button.textContent = defaultPlatformConfig.directives.copiedLabel
-        window.setTimeout(() => { button.textContent = defaultPlatformConfig.directives.copyLabel }, 1500)
+        window.setTimeout(() => {
+          button.textContent = defaultPlatformConfig.directives.copyLabel
+        }, 1500)
       })
       parent.appendChild(button)
       buttons.set(el, button)

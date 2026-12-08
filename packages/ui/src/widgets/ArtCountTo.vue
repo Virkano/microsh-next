@@ -1,24 +1,32 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-const props = withDefaults(defineProps<{
-  target: number
-  duration?: number
-  decimals?: number
-  prefix?: string
-  suffix?: string
-  separator?: string
-  autoStart?: boolean
-}>(), { duration: 1200, decimals: 0, prefix: '', suffix: '', separator: ',', autoStart: true })
+const props = withDefaults(
+  defineProps<{
+    target: number
+    duration?: number
+    decimals?: number
+    prefix?: string
+    suffix?: string
+    separator?: string
+    autoStart?: boolean
+  }>(),
+  { duration: 1200, decimals: 0, prefix: '', suffix: '', separator: ',', autoStart: true }
+)
 const emit = defineEmits<{ finished: [value: number] }>()
 const value = ref(props.autoStart ? 0 : props.target)
 let frame = 0
 
-const formatted = computed(() => `${props.prefix}${new Intl.NumberFormat('zh-CN', {
-  minimumFractionDigits: props.decimals,
-  maximumFractionDigits: props.decimals,
-  useGrouping: Boolean(props.separator)
-}).format(value.value).replaceAll(',', props.separator || '')}${props.suffix}`)
+const formatted = computed(
+  () =>
+    `${props.prefix}${new Intl.NumberFormat('zh-CN', {
+      minimumFractionDigits: props.decimals,
+      maximumFractionDigits: props.decimals,
+      useGrouping: Boolean(props.separator)
+    })
+      .format(value.value)
+      .replaceAll(',', props.separator || '')}${props.suffix}`
+)
 
 function start(target = props.target) {
   cancelAnimationFrame(frame)
@@ -40,11 +48,24 @@ function start(target = props.target) {
   }
   frame = requestAnimationFrame(tick)
 }
-function reset() { cancelAnimationFrame(frame); value.value = 0 }
-watch(() => props.target, target => { if (props.autoStart) start(target); else value.value = target })
-onMounted(() => { if (props.autoStart) start() })
+function reset() {
+  cancelAnimationFrame(frame)
+  value.value = 0
+}
+watch(
+  () => props.target,
+  (target) => {
+    if (props.autoStart) start(target)
+    else value.value = target
+  }
+)
+onMounted(() => {
+  if (props.autoStart) start()
+})
 onBeforeUnmount(() => cancelAnimationFrame(frame))
 defineExpose({ start, reset })
 </script>
 
-<template><span class="art-count-to">{{ formatted }}</span></template>
+<template>
+  <span class="art-count-to">{{ formatted }}</span>
+</template>

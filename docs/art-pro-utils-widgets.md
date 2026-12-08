@@ -45,6 +45,6 @@
 
 ## 按需组件
 
-图片裁剪和礼花由 `@microsh/ui` 提供。Excel 导入导出从 `@microsh/ui/excel` 引入，富文本编辑器从 `@microsh/ui/editor` 引入并加载 `@microsh/ui/editor.css`。文件预览从 `@microsh/ui/file-viewer` 引入，默认装配 `@file-viewer/preset-office`，支持 PDF、Word、Excel、PowerPoint 等办公文档。三个子入口仅在对应页面加载，普通管理页无需下载这些运行时。文件预览支持 `file: File` 或可直接访问的 `url`；URL 不带扩展名时传入 `name="report.docx"` 告知渲染器文件类型。业务鉴权下载得到的 Blob 应封装为带扩展名的 File；跨域 URL 需由文件服务器配置 CORS。子应用示例页提供可直接点击的 PDF 和 Word 样本。上传与保存由业务应用接入。
+图片裁剪和礼花由 `@microsh/ui` 提供。Excel 导入导出从 `@microsh/ui/excel` 引入，富文本编辑器从 `@microsh/ui/editor` 引入并加载 `@microsh/ui/editor.css`。文件预览从 `@microsh/ui/file-viewer` 引入，只装配 PDF、Word、表格、演示文稿、OFD 五类渲染器，覆盖示例页接受的 PDF、DOC/DOCX、XLS/XLSX、PPT/PPTX、OFD、RTF 和 OpenDocument 文件，不引入 preset-office 附带的 iWork、韩文和 WordPerfect 引擎。三个子入口由对应页面引用；当前 Vite 构建仍会把部分 OFD 代码带入子应用入口，后续分包工作见 [打包优化方案](bundle-optimization.md)。文件预览支持 `file: File` 或可直接访问的 `url`；URL 不带扩展名时传入 `name="report.docx"` 告知渲染器文件类型。业务鉴权下载得到的 Blob 应封装为带扩展名的 File；跨域 URL 需由文件服务器配置 CORS。子应用示例页提供可直接点击的 PDF 和 Word 样本。上传与保存由业务应用接入。
 
 文件预览运行时依赖 PDF Worker 等静态资源。`apps/workspace/vite.config.ts` 通过 `@file-viewer/vite-plugin` 在开发与构建时复制资源，`apps/workspace/src/main.ts` 以子应用脚本地址解析自身的 `BASE_URL`，因此子应用跨端口挂在主应用下时仍从子应用部署目录读取 Worker。`ArtFileViewer` 同时为 qiankun 沙箱中的 DOCX 主线程解析补齐 `setImmediate` 调度。插件生成的 `public/vendor/` 与资源清单无需提交。其他子应用复用 `ArtFileViewer` 时，也需配置同一插件和自身的部署基址。

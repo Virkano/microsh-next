@@ -1,6 +1,10 @@
 /** 参考 art-pro 升级日志的版本比较，使用数值段比较避免字符串顺序错误。 */
 export function compareVersions(left: string, right: string): number {
-  const parse = (value: string) => value.replace(/^v/i, '').split(/[.-]/).map(part => /^\d+$/.test(part) ? Number(part) : part)
+  const parse = (value: string) =>
+    value
+      .replace(/^v/i, '')
+      .split(/[.-]/)
+      .map((part) => (/^\d+$/.test(part) ? Number(part) : part))
   const a = parse(left)
   const b = parse(right)
   for (let index = 0; index < Math.max(a.length, b.length); index++) {

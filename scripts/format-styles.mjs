@@ -25,7 +25,8 @@ async function formatVueStyles(source) {
     const [block, opening, content, closing] = match
     const parser = /\blang=["']scss["']/.test(opening) ? 'scss' : 'css'
     const formatted = await prettier.format(content.trim(), { ...options, parser })
-    result += source.slice(previousEnd, match.index) + opening + '\n' + formatted.trimEnd() + '\n' + closing
+    result +=
+      source.slice(previousEnd, match.index) + opening + '\n' + formatted.trimEnd() + '\n' + closing
     previousEnd = match.index + block.length
   }
   return result + source.slice(previousEnd)

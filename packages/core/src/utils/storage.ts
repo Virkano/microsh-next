@@ -6,12 +6,25 @@ export function createNamespacedStorage(namespace: string, storage?: Storage) {
     get<T>(key: string, fallback: T): T {
       try {
         const raw = target?.getItem(keyOf(key))
-        return raw === undefined || raw === null ? fallback : JSON.parse(raw) as T
-      } catch { return fallback }
+        return raw === undefined || raw === null ? fallback : (JSON.parse(raw) as T)
+      } catch {
+        return fallback
+      }
     },
     set<T>(key: string, value: T): boolean {
-      try { target?.setItem(keyOf(key), JSON.stringify(value)); return Boolean(target) } catch { return false }
+      try {
+        target?.setItem(keyOf(key), JSON.stringify(value))
+        return Boolean(target)
+      } catch {
+        return false
+      }
     },
-    remove(key: string): void { try { target?.removeItem(keyOf(key)) } catch { /* 隐私模式可能禁用存储 */ } }
+    remove(key: string): void {
+      try {
+        target?.removeItem(keyOf(key))
+      } catch {
+        /* 隐私模式可能禁用存储 */
+      }
+    }
   }
 }

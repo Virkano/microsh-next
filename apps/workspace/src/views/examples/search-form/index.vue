@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ArtSearchBar, type ArtSearchItem } from '@microsh/ui'
-import DemoPage from '../../../components/DemoPage.vue'
+import DemoPage from '@/components/DemoPage.vue'
 const query = ref<Record<string, unknown>>({})
 const result = ref<Record<string, unknown>>({})
 const items: ArtSearchItem[] = [
@@ -24,7 +24,8 @@ const items: ArtSearchItem[] = [
     title="搜索表单"
     description="字段配置、展开收起、查询参数清洗和一键重置。"
     code="<ArtSearchBar v-model='query' :items='items' @search='fetchList' />"
-    ><ArtSearchBar
+  >
+    <ArtSearchBar
       v-model="query"
       :items="items"
       :span="8"
@@ -35,6 +36,6 @@ const items: ArtSearchItem[] = [
     <div class="demo-panel" style="margin-top: 18px">
       <h3>查询参数</h3>
       <pre>{{ JSON.stringify(result, null, 2) }}</pre>
-    </div></DemoPage
-  >
+    </div>
+  </DemoPage>
 </template>

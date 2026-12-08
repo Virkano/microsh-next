@@ -2,17 +2,40 @@
   "name": "@microsh/core",
   "version": "0.1.0",
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./ruoyi": { "types": "./dist/ruoyi.d.ts", "import": "./dist/ruoyi.js" },
-    "./runtime": { "types": "./dist/runtime/index.d.ts", "import": "./dist/runtime/index.js" },
-    "./browser": { "types": "./dist/browser/index.d.ts", "import": "./dist/browser/index.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ruoyi": {
+      "types": "./dist/ruoyi.d.ts",
+      "import": "./dist/ruoyi.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/index.d.ts",
+      "import": "./dist/runtime/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser/index.d.ts",
+      "import": "./dist/browser/index.js"
+    },
+    "./http": {
+      "types": "./dist/http/client.d.ts",
+      "import": "./dist/http/client.js"
+    }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node ../../scripts/clean-package-dist.mjs && tsc -p tsconfig.build.json",
     "test": "pnpm build && node --test tests/*.test.mjs"
   },
-  "peerDependencies": { "vue": "^3.5.0" },
-  "sideEffects": false
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "axios": "^1.22.0"
+  }
 }

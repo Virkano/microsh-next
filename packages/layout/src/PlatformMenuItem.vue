@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { MenuNode } from "@microsh/core";
-import { ArtIcon, ElMenuItem, ElSubMenu } from "@microsh/ui";
+import type { MenuNode } from '@microsh/core'
+import { ArtIcon, ElMenuItem, ElSubMenu } from '@microsh/ui'
 
-defineOptions({ name: "PlatformMenuItem" });
-defineProps<{ node: MenuNode; depth?: number; showItemIcons?: boolean }>();
+defineOptions({ name: 'PlatformMenuItem' })
+defineProps<{ node: MenuNode; depth?: number; showItemIcons?: boolean }>()
 </script>
 
 <template>

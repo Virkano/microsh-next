@@ -4,13 +4,19 @@ export type BrowserErrorEvent =
   | { type: 'resource'; error: Event }
 
 /** 全局错误监听由应用显式安装，卸载子应用时必须调用清理函数。 */
-export function installBrowserErrorHandlers(onError: (event: BrowserErrorEvent) => void): () => void {
+export function installBrowserErrorHandlers(
+  onError: (event: BrowserErrorEvent) => void
+): () => void {
   if (typeof window === 'undefined') return () => {}
   const onScript = (event: ErrorEvent) => onError({ type: 'script', error: event })
   const onPromise = (event: PromiseRejectionEvent) => onError({ type: 'promise', error: event })
   const onResource = (event: Event) => {
     const target = event.target
-    if (target instanceof HTMLImageElement || target instanceof HTMLScriptElement || target instanceof HTMLLinkElement) {
+    if (
+      target instanceof HTMLImageElement ||
+      target instanceof HTMLScriptElement ||
+      target instanceof HTMLLinkElement
+    ) {
       onError({ type: 'resource', error: event })
     }
   }

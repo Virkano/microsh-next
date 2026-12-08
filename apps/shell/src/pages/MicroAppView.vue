@@ -3,8 +3,8 @@ import { MicroApp } from '@qiankunjs/vue'
 import { useRouter } from 'vue-router'
 import type { AppDefinition, ExceptionStatus, HostBridge } from '@microsh/core'
 import { canVisit, hasPermission } from '@microsh/core'
-import { useManifest } from '../manifest'
-import { currentAccess, currentSession, isDemoMode } from '../session'
+import { useManifest } from '@/manifest'
+import { currentAccess, currentSession, isDemoMode } from '@/session'
 import MicroAppErrorRedirect from './MicroAppErrorRedirect.vue'
 
 const { definition } = defineProps<{ definition: AppDefinition }>()
@@ -14,17 +14,20 @@ const manifest = useManifest()
 const bridge: HostBridge = {
   routeBase: definition.routeBase,
   getCurrentPath: () => router.currentRoute.value.fullPath,
-  onPathChange: listener => router.afterEach(to => listener(to.fullPath)),
+  onPathChange: (listener) => router.afterEach((to) => listener(to.fullPath)),
   getSession: () => currentSession.value,
   getAccess: () => currentAccess.value,
-  canVisit: path => isDemoMode || canVisit(currentAccess.value, path),
-  hasPermission: permission => hasPermission(currentAccess.value, permission),
+  canVisit: (path) => isDemoMode || canVisit(currentAccess.value, path),
+  hasPermission: (permission) => hasPermission(currentAccess.value, permission),
   async navigate(path) {
     const url = new URL(path, location.origin)
-    const allowed = url.origin === location.origin && manifest.apps.some(app =>
-      url.pathname === app.routeBase || url.pathname.startsWith(`${app.routeBase}/`)
-    )
-    if (!allowed || (!isDemoMode && !canVisit(currentAccess.value, url.pathname))) throw new Error('当前角色无权访问目标路由')
+    const allowed =
+      url.origin === location.origin &&
+      manifest.apps.some(
+        (app) => url.pathname === app.routeBase || url.pathname.startsWith(`${app.routeBase}/`)
+      )
+    if (!allowed || (!isDemoMode && !canVisit(currentAccess.value, url.pathname)))
+      throw new Error('当前角色无权访问目标路由')
     await router.push(`${url.pathname}${url.search}${url.hash}`)
   },
   async showException(status: ExceptionStatus) {
@@ -54,7 +57,9 @@ function onMicroAppError(error: Error) {
       auto-capture-error
     >
       <template #loader="{ loading }">
-        <div v-if="loading" class="micro-feedback" role="status">正在载入 {{ definition.title }}…</div>
+        <div v-if="loading" class="micro-feedback" role="status">
+          正在载入 {{ definition.title }}…
+        </div>
       </template>
       <template #error-boundary="{ error }">
         <MicroAppErrorRedirect :error="error" @failed="onMicroAppError" />

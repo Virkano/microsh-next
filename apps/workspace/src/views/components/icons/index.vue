@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ArtIcon, ArtIconPicker } from '@microsh/ui'
-import DemoPage from '../../../components/DemoPage.vue'
+import DemoPage from '@/components/DemoPage.vue'
 const icon = ref('ri:palette-line')
 const examples = [
   'ri:dashboard-line',
@@ -18,12 +18,14 @@ const examples = [
     description="选择 Remix 图标并预览名称；菜单图标也使用同一套 @microsh/ui 组件。"
     import-name="ArtIcon, ArtIconPicker"
     code="<ArtIcon name='ri:palette-line' :size='24' />\n<ArtIconPicker v-model='icon' />"
-    ><div class="demo-grid">
+  >
+    <div class="demo-grid">
       <div class="demo-panel">
         <h3>选择图标</h3>
         <ArtIconPicker v-model="icon" />
         <p class="demo-row">
-          <ArtIcon :name="icon" :size="42" /><code>{{ icon }}</code>
+          <ArtIcon :name="icon" :size="42" />
+          <code>{{ icon }}</code>
         </p>
       </div>
       <div class="demo-panel">
@@ -40,6 +42,7 @@ const examples = [
             <ArtIcon :name="name" :size="26" />
           </button>
         </div>
-      </div></div
-  ></DemoPage>
+      </div>
+    </div>
+  </DemoPage>
 </template>

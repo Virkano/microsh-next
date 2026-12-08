@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
 import { ElDialog, ElTable, ElTableColumn } from '@microsh/ui'
-import type { useAdminActions } from '../useAdminActions'
+import type { useJobActions } from '../useJobActions'
 
-const props = defineProps<{ actions: ReturnType<typeof useAdminActions> }>()
+const props = defineProps<{ actions: ReturnType<typeof useJobActions> }>()
 const state = reactive(props.actions)
 </script>
 

@@ -4,7 +4,16 @@ import vue from 'eslint-plugin-vue'
 import globals from 'globals'
 
 export default [
-  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '**/.pnpm/**'] },
+  // vendor 是文件预览插件复制的第三方 Worker 与运行时资源，按原样发布。
+  {
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      '**/coverage/**',
+      '**/.pnpm/**',
+      'apps/*/public/vendor/**'
+    ]
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...vue.configs['flat/essential'],

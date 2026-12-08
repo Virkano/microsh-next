@@ -9,7 +9,11 @@ for (const page of workspacePages) {
 
 export const localRoutes: RouteRecordRaw[] = [
   { path: '/', redirect: '/overview' },
-  ...workspacePages.map(page => ({ path: page.path, name: `workspace:${page.path}`, component: page.load })),
+  ...workspacePages.map((page) => ({
+    path: page.path,
+    name: `workspace:${page.path}`,
+    component: page.load
+  })),
   // 兜底记录只负责识别未知路径，不包含异常页内容。
   { path: '/:pathMatch(.*)*', name: 'not-found', component: { render: () => null } }
 ]

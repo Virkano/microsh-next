@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { ArtTable, ElMessage, type ArtTableColumn } from '@microsh/ui'
 import { ArtExcelImport, ArtExcelExport } from '@microsh/ui/excel'
-import DemoPage from '../../../components/DemoPage.vue'
+import DemoPage from '@/components/DemoPage.vue'
 const rows = ref<Record<string, unknown>[]>([
   { 姓名: '张三', 部门: '研发部', 状态: '在职' },
   { 姓名: '李四', 部门: '运营部', 状态: '在职' }
@@ -28,13 +28,16 @@ function imported(value: Record<string, unknown>[]) {
     import-name="ArtExcelImport, ArtExcelExport"
     import-from="@microsh/ui/excel"
     code="<ArtExcelImport @success='rows = $event' />\n<ArtExcelExport :rows='rows' filename='users' />"
-    ><div class="demo-row" style="margin-bottom: 18px">
-      <ArtExcelImport @success="imported" @error="ElMessage.error($event.message)" /><ArtExcelExport
+  >
+    <div class="demo-row" style="margin-bottom: 18px">
+      <ArtExcelImport @success="imported" @error="ElMessage.error($event.message)" />
+      <ArtExcelExport
         :rows="rows"
         filename="microsh-demo"
         @error="ElMessage.error($event.message)"
-      /><span class="demo-muted">当前 {{ rows.length }} 行</span>
+      />
+      <span class="demo-muted">当前 {{ rows.length }} 行</span>
     </div>
-    <ArtTable :data="rows" :columns="columns"
-  /></DemoPage>
+    <ArtTable :data="rows" :columns="columns" />
+  </DemoPage>
 </template>

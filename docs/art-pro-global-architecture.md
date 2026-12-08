@@ -51,7 +51,7 @@
 
 ## 已落地的调用方式
 
-- 主应用和子应用分别在 `main.ts` 调用 `installUiDirectives(app, getAccess)`。`getAccess` 每次读取当前会话；页面通过 `v-permission`、`v-role`、`v-ripple` 和 `v-highlight` 使用指令。权限指令只影响可见性，若依接口继续校验操作权限。
+- 主应用和子应用分别在 `main.ts` 调用 `installUiDirectives(app, getAccess)`。`getAccess` 每次读取当前会话；页面通过 `v-hasPermi`、`v-hasRole`、`v-ripple` 和 `v-highlight` 使用指令。权限指令只影响可见性，接口继续校验操作权限。
 - 布局包的 `PlatformSettingsDrawer` 从 `PlatformLayout` 拆出，设置项使用 `@microsh/core` 的 `defaultSystemSettings`，恢复默认值使用 `getSystemSettingsDefaults()`。
 - 设置抽屉的主题外观、布局导航、功能开关分别位于 `packages/layout/src/settings/`。目前提供浅色/深色/跟随系统、三种菜单风格、主题色、卡片边框或阴影、圆角、四种菜单布局、内容宽度、菜单宽度、三种工作标签样式、页面切换效果，以及菜单、头栏、标签、进度条、色弱模式和水印开关。菜单仍只读取当前角色获授权的同一棵树；设置由 shell Pinia 持有并保存到本地存储。
 - 子应用的 `views/components` 与 `views/examples` 分别展示组件和使用方式。页面由自身的 `views` 自动生成路由，`local-menu.ts` 决定展示顺序，若依菜单表提供角色授权。

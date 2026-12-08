@@ -8,16 +8,24 @@ export function createEventBus<Events extends object>() {
       const group = listeners.get(type) ?? new Set()
       group.add(handler as (payload: never) => void)
       listeners.set(type, group)
-      return () => { group.delete(handler as (payload: never) => void); if (!group.size) listeners.delete(type) }
+      return () => {
+        group.delete(handler as (payload: never) => void)
+        if (!group.size) listeners.delete(type)
+      }
     },
     once<K extends Key>(type: K, handler: Handler<K>): () => void {
       let off = () => {}
-      off = this.on(type, payload => { off(); handler(payload) })
+      off = this.on(type, (payload) => {
+        off()
+        handler(payload)
+      })
       return off
     },
     emit<K extends Key>(type: K, payload: Events[K]): void {
       for (const handler of [...(listeners.get(type) ?? [])]) handler(payload as never)
     },
-    clear(): void { listeners.clear() }
+    clear(): void {
+      listeners.clear()
+    }
   }
 }

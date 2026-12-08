@@ -13,7 +13,7 @@
     "./style.css": "./dist/art.css"
   },
   "scripts": {
-    "build": "vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build"
+    "build": "node ../../scripts/clean-package-dist.mjs && vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build"
   },
   "dependencies": {
     "@microsh/core": "workspace:^",

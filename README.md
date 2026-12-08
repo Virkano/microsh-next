@@ -8,9 +8,9 @@
 
 登录页预览：[查看截图](docs/previews/login.png)。管理页预览：[查看截图](docs/previews/admin.png)。
 
-主应用已接入若依用户、角色、菜单、部门、岗位、字典、参数、通知、日志、在线用户和定时任务管理。页面按 URL 放在 `apps/shell/src/views/system/` 和 `views/monitor/`；共享的列表和编辑能力集中在 `apps/shell/src/admin/`。路由约定见 [主子应用文件路由](docs/file-based-routing.md)，模块结构见 [管理模块结构](docs/admin-module-structure.md)。
+主应用已接入若依用户、角色、菜单、部门、岗位、字典、参数、通知、日志、在线用户和定时任务管理。页面按 URL 放在 `apps/shell/src/views/system/` 和 `views/monitor/`；通用 CRUD 生命周期在 `apps/shell/src/composables/crud/`，业务接口在 `apps/shell/src/api/`，各页面维护自己的 DOM 与模块逻辑。路由约定见 [主子应用文件路由](docs/file-based-routing.md)，模块结构见 [管理模块结构](docs/admin-module-structure.md)，按钮权限见 [权限用法](docs/button-permissions.md)，请求层配置见 [通用 HTTP 请求包](docs/http-client.md)。
 
-主应用用 Pinia 管理会话、角色菜单和界面设置；每个子应用在挂载时创建独立 Pinia 实例。全局视觉样式统一在 `packages/ui/src/theme.css`，UnoCSS 从这些变量生成主、子应用共用的工具类；全仓 ESLint 和环境变量约定见 [前端工程约定](docs/frontend-conventions.md)。
+主应用用 Pinia 管理会话、角色菜单和界面设置；每个子应用在挂载时创建独立 Pinia 实例。全局视觉样式统一在 `packages/ui/src/theme.css`，UnoCSS 从这些变量生成主、子应用共用的工具类；全仓 ESLint 和环境变量约定见 [前端工程约定](docs/frontend-conventions.md)，主子应用的产物基线与缓存策略见 [打包优化方案](docs/bundle-optimization.md)。
 
 ## 结构
 
@@ -35,13 +35,13 @@ pnpm dev
 ```
 
 - 主应用：`http://localhost:3000/`
-- 子应用独立运行：`http://localhost:3001/workspace/`
+- 子应用入口由主应用挂载：`http://localhost:3000/workspace/overview`。直接访问 `3001` 会跳回主应用并重新检查登录与角色权限。
 - 验证登录回跳：在未登录状态打开 `http://localhost:3000/workspace/detail/42`，输入若依账号、密码和验证码。示例数据库自带 `admin/admin123` 账号。
 - 只运行一个应用：`pnpm dev:shell` 或 `pnpm dev:workspace`。主应用挂载子应用时两个服务都必须运行。
 
-开发环境默认使用若依登录。复制 `apps/shell/.env.example` 到 `.env.local` 后可配置网关代理；若只想验证前端架构，可将 `VITE_AUTH_MODE` 改为 `demo`，此时任意非空账号和密码可登录，无需后端。子应用的构建路径和独立运行路由前缀参考 `apps/workspace/.env.example`。子应用开发环境默认显示“本地路由”入口，可用 `VITE_SHOW_LOCAL_ROUTES=true/false` 控制；生产环境默认关闭。该入口读取 `views` 自动生成的路由并标注授权状态，不改变若依权限。
+开发环境默认使用若依登录。复制 `apps/shell/.env.example` 到 `.env.local` 后可配置网关代理；若只想验证前端架构，可将 `VITE_AUTH_MODE` 改为 `demo`，此时任意非空账号和密码可登录，无需后端。子应用的构建路径和直访回跳地址参考 `apps/workspace/.env.example`。子应用开发环境默认显示“本地路由”入口，可用 `VITE_SHOW_LOCAL_ROUTES=true/false` 控制；生产环境默认关闭。该入口读取 `views` 自动生成的路由并标注授权状态，不改变若依权限。
 
-主应用读取 `apps.dev.json`，通过 `http://localhost:3001/` 加载子应用。子应用的 Vite 插件把入口标记为 qiankun 生命周期模块；`@microsh/core/runtime` 在主应用提供的容器里创建和卸载 Vue 实例。子应用也可以在自己的端口独立运行。主子应用分别从自己的 `views` 自动生成页面路由；挂载后由若依返回的角色路由控制准入。挂载时浏览器地址由主路由独占，子应用使用内存路由并通过 `HostBridge` 双向同步路径；独立运行时使用 Web History。顶部搜索以弹窗显示当前角色可见菜单，支持点击或方向键、回车跳转。
+主应用读取 `apps.dev.json`，通过 `http://localhost:3001/` 加载子应用。子应用的 Vite 插件把入口标记为 qiankun 生命周期模块；`@microsh/core/runtime` 在主应用提供的容器里创建和卸载 Vue 实例。主子应用分别从自己的 `views` 自动生成页面路由；由若依返回的角色路由控制准入。浏览器地址由主路由独占，子应用使用内存路由并通过 `HostBridge` 双向同步路径。单独打开子应用端口不会创建模拟权限，会回跳主应用的同一路由。顶部搜索以弹窗显示当前角色可见菜单，支持点击或方向键、回车跳转。
 
 主应用和子应用导入 `@microsh/ui/element.css`、`@microsh/ui/components.css`，主应用再导入 `@microsh/layout/style.css`。子应用可以直接 `import { ArtPageCard, ArtSearchBar, ArtTable } from '@microsh/ui'`。Element Plus 的 CSS 变量需要定义在文档根节点，因此 qiankun 对此子应用关闭 CSS `@scope` 隔离；子应用自有样式应统一写在应用根类（如 `.workspace-app`）之下。公共组件样式和设计变量由 `@microsh/ui` 统一版本管理。
 

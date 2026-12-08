@@ -19,12 +19,18 @@ export async function loadManifest(): Promise<AppManifest> {
     if (!item || typeof item !== 'object') throw new Error('应用配置格式错误')
     const app = item as Record<string, unknown>
     if (
-      typeof app.name !== 'string' || !/^[a-z][a-z0-9-]*$/.test(app.name) ||
-      typeof app.title !== 'string' || !app.title ||
-      typeof app.routeBase !== 'string' || !/^\/[a-z][a-z0-9-]*$/.test(app.routeBase) ||
-      typeof app.entry !== 'string' || !app.entry
-    ) throw new Error('应用配置缺少合法的 name、title、routeBase 或 entry')
-    if (names.has(app.name) || routes.has(app.routeBase)) throw new Error('应用清单存在重复名称或路由')
+      typeof app.name !== 'string' ||
+      !/^[a-z][a-z0-9-]*$/.test(app.name) ||
+      typeof app.title !== 'string' ||
+      !app.title ||
+      typeof app.routeBase !== 'string' ||
+      !/^\/[a-z][a-z0-9-]*$/.test(app.routeBase) ||
+      typeof app.entry !== 'string' ||
+      !app.entry
+    )
+      throw new Error('应用配置缺少合法的 name、title、routeBase 或 entry')
+    if (names.has(app.name) || routes.has(app.routeBase))
+      throw new Error('应用清单存在重复名称或路由')
     names.add(app.name)
     routes.add(app.routeBase)
     return {

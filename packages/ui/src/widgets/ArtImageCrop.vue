@@ -155,15 +155,16 @@ defineExpose({ open: () => fileInput.value?.click(), exportImage, reset })
     <div class="art-image-crop__tools">
       <input ref="fileInput" type="file" accept="image/*" hidden @change="chooseFile" />
       <button type="button" @click="fileInput?.click()">选择图片</button>
-      <label
-        >缩放
-        <input v-model.number="zoom" type="range" min="1" max="3" step="0.05" :disabled="!source"
-      /></label>
+      <label>
+        缩放
+        <input v-model.number="zoom" type="range" min="1" max="3" step="0.05" :disabled="!source" />
+      </label>
       <button type="button" :disabled="!source" @click="exportImage">导出 PNG</button>
       <button type="button" :disabled="!source" @click="reset">清除</button>
     </div>
     <div v-if="preview" class="art-image-crop__preview">
-      <strong>预览效果</strong><img :src="preview" alt="裁剪预览" />
+      <strong>预览效果</strong>
+      <img :src="preview" alt="裁剪预览" />
     </div>
   </div>
 </template>

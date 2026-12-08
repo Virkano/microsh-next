@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ArtSortableList } from '@microsh/ui'
-import DemoPage from '../../../components/DemoPage.vue'
+import DemoPage from '@/components/DemoPage.vue'
 
 const items = ref<Record<string, unknown>[]>([
   { id: 1, name: '需求评审', owner: '产品组' },

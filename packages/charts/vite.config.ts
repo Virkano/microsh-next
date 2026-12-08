@@ -6,6 +6,8 @@ export default defineConfig({
   build: {
     emptyOutDir: false,
     lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index' },
-    rolldownOptions: { external: ['vue', 'echarts/core', 'echarts/charts', 'echarts/components', 'echarts/renderers'] }
+    rolldownOptions: {
+      external: ['vue', 'echarts/core', 'echarts/charts', 'echarts/components', 'echarts/renderers']
+    }
   }
 })

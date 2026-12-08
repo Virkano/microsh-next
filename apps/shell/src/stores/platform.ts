@@ -8,14 +8,27 @@ export const platformPinia = createPinia()
 
 export const useSessionStore = defineStore('shell-session', () => {
   const currentSession = shallowRef<Session | null>(null)
-  const currentAccess = shallowRef<AccessSnapshot>({ menus: [], routes: [], roles: [], permissions: [] })
+  const currentAccess = shallowRef<AccessSnapshot>({
+    menus: [],
+    routes: [],
+    roles: [],
+    permissions: []
+  })
   return { currentSession, currentAccess }
 })
 
 export const useSettingsStore = defineStore('shell-settings', () => {
   const settings = reactive(readSystemSettings(localStorage))
-  watch(settings, () => {
-    try { writeSystemSettings(localStorage, settings) } catch { /* 浏览器存储不可用时保留内存设置 */ }
-  }, { deep: true })
+  watch(
+    settings,
+    () => {
+      try {
+        writeSystemSettings(localStorage, settings)
+      } catch {
+        /* 浏览器存储不可用时保留内存设置 */
+      }
+    },
+    { deep: true }
+  )
   return { settings }
 })

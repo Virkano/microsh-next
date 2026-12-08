@@ -28,11 +28,17 @@
     "./components.css": "./dist/art.css"
   },
   "scripts": {
-    "build": "vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build && cp src/theme.css src/element.css dist/ && cp node_modules/@wangeditor/editor/dist/css/style.css dist/editor.css && cp -R src/upstream/. dist/upstream"
+    "build": "node ../../scripts/clean-package-dist.mjs && vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly && vite build && cp build-types/ArtTable.vue.d.ts dist/components/ArtTable.vue.d.ts && cp src/theme.css src/element.css dist/ && cp node_modules/@wangeditor/editor/dist/css/style.css dist/editor.css && cp -R src/upstream/. dist/upstream",
+    "test": "pnpm build && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "2.3.2",
-    "@file-viewer/preset-office": "3.3.7",
+    "@file-viewer/core": "3.3.7",
+    "@file-viewer/renderer-ofd": "3.3.7",
+    "@file-viewer/renderer-pdf": "3.3.7",
+    "@file-viewer/renderer-presentation": "3.3.7",
+    "@file-viewer/renderer-spreadsheet": "3.3.7",
+    "@file-viewer/renderer-word": "3.3.7",
     "@file-viewer/vue3": "3.3.7",
     "@iconify-json/ri": "^1.2.10",
     "@iconify/vue": "^5.0.5",

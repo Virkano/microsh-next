@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import { isHttpError } from '@microsh/core'
 import App from './App.vue'
 import ExceptionView from './pages/ExceptionView.vue'
 import { installUiDirectives } from '@microsh/ui'
@@ -11,6 +12,7 @@ import '@microsh/ui/element.css'
 import '@microsh/ui/components.css'
 import '@microsh/layout/style.css'
 import './style.css'
+import './styles/admin-pages.css'
 
 async function start() {
   const manifest = await loadManifest()
@@ -24,14 +26,16 @@ async function start() {
   app.use(platformPinia)
   app.provide(manifestKey, manifest)
   app.use(router)
-  app.config.errorHandler = error => {
+  app.config.errorHandler = (error) => {
     console.error(error)
     if (router.currentRoute.value.name !== 'server-error') void router.replace('/500')
   }
   app.mount('#app')
 }
 
-start().catch(error => {
+start().catch((error) => {
+  // 请求层已安排跳转登录页，启动阶段不再覆盖成 500 视图。
+  if (isHttpError(error) && error.status === 401) return
   const root = document.querySelector('#app')
   console.error(error)
   if (root) {
